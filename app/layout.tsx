@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://satabdi-dev.netlify.app", // Updated to Netlify URL
+    url: "https://portfolio-satabdi-dev.vercel.app", // Updated to Vercel URL
     title: "Satabdi Mohanty | Frontend Developer (React & Next.js)",
     description: "Explore the portfolio of Satabdi Mohanty, a Frontend Developer specializing in React, Next.js, and crafting premium, high-performance web experiences.",
     siteName: "Satabdi Mohanty Portfolio",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "google72af25a3baba3a4b",
+    google: "CBKqqECDJRj5OGKmASLx9E8oM6XET_LWY_4_mWL5A3k",
   },
 };
 
