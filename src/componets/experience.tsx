@@ -23,29 +23,54 @@ const EXPERIENCE: ExperienceItem[] = [
   {
     role: "Software Associate",
     company: "Softree Technology Pvt. Ltd.",
-    location: "Cuttack",
-    date: "Jan 2024 — Present",
+    location: "Cuttack, Odisha, India",
+    date: "2024 — Present",
     tag: "v2.0",
     status: "current",
     projects: [
       {
-        name: "Client Admin Portal",
-        stack: ["React.js", "Next.js", "Tailwind CSS", "REST API"],
+        name: "Noteved - Educational Learning Platform",
+        stack: [
+          "React.js",
+          "Next.js",
+          "TypeScript",
+          "JavaScript (ES6+)",
+          "Tailwind CSS",
+          "Node.js",
+          "REST APIs",
+          "MongoDB",
+          "MySQL",
+          "Git",
+          "GitHub",
+          "Postman"
+        ],
         bullets: [
-          "Developed a scalable and responsive admin dashboard using React.js and Next.js, ensuring smooth navigation and efficient data handling across modules.",
-          "Built reusable and modular UI components with Tailwind CSS, improving code maintainability and speeding up overall development workflow.",
-          "Implemented robust API integrations, optimized Next.js Server-Side Rendering (SSR), and enhanced overall application performance, scalability, and SEO for improved user experience and faster load times.",
-          "Collaborated with cross-functional teams and followed agile practices to deliver clean, maintainable, component-driven solutions."
+          "Developed a responsive student dashboard to provide easy access to learning resources and examination-related activities.",
+          "Implemented educational content interfaces to organize and display study materials and subject-wise learning resources.",
+          "Developed interactive question and practice interfaces to support students' entrance examination preparation.",
+          "Integrated REST APIs to dynamically fetch and display educational content and student-related information.",
+          "Created reusable components for navigation, content presentation, and interactive UI elements.",
+          "Implemented responsive layouts to ensure a consistent learning experience across desktop, tablet, and mobile devices."
         ]
       },
       {
-        name: "SharePoint Page to PDF Converter",
-        stack: ["React.js", "SPFx", "REST API", "TypeScript"],
+        name: "Site Pages to PDF",
+        stack: [
+          "SharePoint Framework (SPFx)",
+          "React.js",
+          "TypeScript",
+          "Fluent UI",
+          "PnP JS",
+          "SPHttpClient",
+          "SharePoint REST API",
+          "html2canvas",
+          "jsPDF"
+        ],
         bullets: [
-          "Built a React application within SharePoint Framework to enable conversion of SharePoint Site Pages into downloadable PDF documents.",
-          "Leveraged React hooks for efficient state management, handling content rendering, and controlling the end-to-end PDF generation workflow.",
-          "Utilized REST APIs within React components to fetch and process page data dynamically for accurate PDF generation.",
-          "Designed a dynamic and responsive UI using React components, allowing users to trigger, preview, and download PDFs seamlessly."
+          "Developed a custom SPFx Application Customizer using React.js to add a Pages to PDF option within SharePoint Online.",
+          "Implemented a Fluent UI Panel that allows users to select a Document Library and initiate PDF generation.",
+          "Integrated SharePoint REST APIs and SPHttpClient to retrieve Site Page content and handle document library operations.",
+          "Implemented PDF upload functionality to store generated documents directly in the selected SharePoint Document Library."
         ]
       }
     ]
@@ -74,27 +99,39 @@ const EXPERIENCE: ExperienceItem[] = [
 function getTechStyle(tech: string) {
   const name = tech.toLowerCase();
   if (name.includes("react")) {
-    return "border-sky-500/20 bg-sky-500/5 text-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.06)] hover:border-sky-400/50 hover:bg-sky-500/10";
+    return "border-sky-200 bg-sky-50 text-sky-700 hover:border-sky-300 hover:bg-sky-100";
   }
   if (name.includes("next")) {
-    return "border-zinc-300/25 bg-zinc-300/5 text-zinc-100 shadow-[0_0_8px_rgba(255,255,255,0.04)] hover:border-zinc-200 hover:bg-zinc-300/10";
+    return "border-slate-300 bg-slate-100 text-slate-800 hover:border-slate-400 hover:bg-slate-200";
   }
   if (name.includes("tailwind")) {
-    return "border-teal-500/20 bg-teal-500/5 text-teal-400 shadow-[0_0_8px_rgba(20,184,166,0.06)] hover:border-teal-400/50 hover:bg-teal-500/10";
+    return "border-teal-200 bg-teal-50 text-teal-700 hover:border-teal-300 hover:bg-teal-100";
   }
   if (name.includes("typescript") || name === "ts") {
-    return "border-blue-500/20 bg-blue-500/5 text-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.06)] hover:border-blue-400/50 hover:bg-blue-500/10";
+    return "border-blue-200 bg-blue-50 text-blue-700 hover:border-blue-300 hover:bg-blue-100";
   }
-  if (name.includes("spfx") || name.includes("sharepoint")) {
-    return "border-emerald-500/20 bg-emerald-500/5 text-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.06)] hover:border-emerald-400/50 hover:bg-emerald-500/10";
+  if (name.includes("javascript") || name === "js") {
+    return "border-amber-200 bg-amber-50 text-amber-800 hover:border-amber-300 hover:bg-amber-100";
+  }
+  if (name.includes("spfx") || name.includes("sharepoint") || name.includes("pnp") || name.includes("sphttpclient") || name.includes("fluent")) {
+    return "border-emerald-200 bg-emerald-50 text-emerald-700 hover:border-emerald-300 hover:bg-emerald-100";
+  }
+  if (name.includes("node") || name.includes("mongo") || name.includes("mysql")) {
+    return "border-green-200 bg-green-50 text-green-700 hover:border-green-300 hover:bg-green-100";
+  }
+  if (name.includes("redux") || name.includes("context") || name.includes("html2canvas") || name.includes("jspdf")) {
+    return "border-violet-200 bg-violet-50 text-violet-700 hover:border-violet-300 hover:bg-violet-100";
+  }
+  if (name.includes("sanity")) {
+    return "border-rose-200 bg-rose-50 text-rose-700 hover:border-rose-300 hover:bg-rose-100";
   }
   if (name.includes("api") || name.includes("rest")) {
-    return "border-orange-500/20 bg-orange-500/5 text-orange-400 shadow-[0_0_8px_rgba(249,115,22,0.06)] hover:border-orange-400/50 hover:bg-orange-500/10";
+    return "border-orange-200 bg-orange-50 text-orange-700 hover:border-orange-300 hover:bg-orange-100";
   }
   if (name.includes("figma")) {
-    return "border-purple-500/20 bg-purple-500/5 text-purple-400 shadow-[0_0_8px_rgba(168,85,247,0.06)] hover:border-purple-400/50 hover:bg-purple-500/10";
+    return "border-purple-200 bg-purple-50 text-purple-700 hover:border-purple-300 hover:bg-purple-100";
   }
-  return "border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200";
+  return "border-slate-200 bg-slate-100 text-slate-700 hover:border-slate-300 hover:text-slate-900";
 }
 
 function RoleBlock({ exp }: { exp: ExperienceItem }) {
@@ -126,34 +163,30 @@ function RoleBlock({ exp }: { exp: ExperienceItem }) {
     >
       {/* Glowing node positioned exactly on the container's left border */}
       <div className="absolute top-8 left-0 -translate-x-[33px] md:-translate-x-[49px] flex h-5 w-5 items-center justify-center z-10">
-        <span className="absolute h-4 w-4 rounded-full bg-emerald-500/20 animate-ping" />
-        <span className="h-2.5 w-2.5 rounded-full border border-emerald-400 bg-neutral-950 shadow-[0_0_8px_#10b981]" />
+        <span className="h-2.5 w-2.5 rounded-full border border-emerald-500 bg-white shadow-xs" />
       </div>
 
-      {/* Glassmorphic Experience Card */}
+      {/* Experience Card */}
       <div className="relative group">
-        {/* Glow backdrop effect */}
-        <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-violet-500/10 opacity-0 group-hover:opacity-100 blur-lg transition-opacity duration-500" />
-        
-        <div className="relative flex flex-col h-full rounded-2xl border border-zinc-800/80 bg-zinc-900/50 backdrop-blur-md p-6 md:p-8 shadow-xl transition-all duration-500 group-hover:border-emerald-500/20 group-hover:shadow-[0_0_30px_rgba(16,185,129,0.05)]">
+        <div className="relative flex flex-col h-full rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm transition-all duration-300 group-hover:border-slate-300 group-hover:shadow-md">
           {/* Card header */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800/50 pb-4 mb-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
             <div>
-              <span className="text-xs font-mono text-emerald-400 font-semibold tracking-wider uppercase block mb-1">
+              <span className="text-xs font-mono text-emerald-700 font-semibold tracking-wider uppercase block mb-1">
                 {exp.status === "current" ? "active role" : "past role"}
               </span>
-              <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight group-hover:text-emerald-400 transition-colors duration-300">
+              <h3 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight group-hover:text-emerald-700 transition-colors duration-300">
                 {exp.role}
               </h3>
-              <p className="text-sm md:text-base text-zinc-400 font-serif italic mt-0.5">
+              <p className="text-base md:text-lg text-slate-600 font-serif italic mt-0.5">
                 {exp.company}
               </p>
             </div>
-            <div className="flex flex-col md:items-end font-mono text-xs text-zinc-500 gap-1.5">
-              <span className="px-2.5 py-1 rounded-full border border-zinc-800 bg-zinc-900/50 text-zinc-400 whitespace-nowrap">
+            <div className="flex flex-col md:items-end font-mono text-xs sm:text-sm text-slate-500 gap-1.5">
+              <span className="px-3 py-1 rounded-full border border-slate-200 bg-slate-50 text-slate-700 whitespace-nowrap">
                 📅 {exp.date}
               </span>
-              <span className="text-[11px] text-zinc-500 italic">
+              <span className="text-xs text-slate-500 italic">
                 📍 {exp.location}
               </span>
             </div>
@@ -162,18 +195,21 @@ function RoleBlock({ exp }: { exp: ExperienceItem }) {
           {/* Projects inside the card */}
           <div className="flex flex-col gap-6">
             {exp.projects.map((proj, pIdx) => (
-              <div key={pIdx} className="bg-zinc-950/40 border border-zinc-800/60 rounded-xl p-5 hover:border-emerald-500/10 transition-all duration-300">
+              <div key={pIdx} className="bg-slate-100/75 border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition-all duration-300">
+                <h4 className="text-base md:text-lg font-semibold text-slate-900 mb-3">
+                  {proj.name}
+                </h4>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {proj.stack.map((tech) => (
-                    <span key={tech} className={`text-[9px] font-mono px-2 py-0.5 rounded border transition-all duration-300 hover:-translate-y-0.5 ${getTechStyle(tech)}`}>
+                    <span key={tech} className={`text-[11px] sm:text-xs font-mono px-2.5 py-0.5 rounded border transition-all duration-300 hover:-translate-y-0.5 ${getTechStyle(tech)}`}>
                       {tech}
                     </span>
                   ))}
                 </div>
-                <div className="flex flex-col gap-2.5 mt-4 border-l border-zinc-800/60 pl-4">
+                <div className="flex flex-col gap-2.5 mt-4 border-l border-slate-200 pl-4">
                   {proj.bullets.map((bullet, bIdx) => (
-                    <p key={bIdx} className="text-xs md:text-sm text-zinc-400 leading-relaxed flex items-start gap-2 group/bullet hover:text-zinc-200 transition-colors">
-                      <span className="text-emerald-400/80 font-mono select-none mt-0.5">+</span>
+                    <p key={bIdx} className="text-sm md:text-base text-slate-600 leading-relaxed flex items-start gap-2 group/bullet hover:text-slate-900 transition-colors">
+                      <span className="text-emerald-600 font-mono select-none mt-0.5">+</span>
                       <span>{bullet}</span>
                     </p>
                   ))}
@@ -189,15 +225,15 @@ function RoleBlock({ exp }: { exp: ExperienceItem }) {
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="scroll-mt-28 mx-auto mt-12 max-w-5xl px-6 md:mt-20 lg:px-0">
+    <section id="experience" className="scroll-mt-28 mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0">
       {/* Header title */}
-      <div className="flex items-baseline justify-between border-b border-white/10 pb-5 mb-12">
+      <div className="flex items-baseline justify-between border-b border-slate-200 pb-5 mb-12">
         <div>
-          <div className="font-sans text-[11px] tracking-[0.18em] text-[#8e9bb4] font-semibold uppercase">
+          <div className="font-sans text-xs tracking-[0.18em] text-slate-500 font-semibold uppercase">
             Work Experience
           </div>
           <h3 className="font-syne text-3xl font-extrabold uppercase leading-none tracking-tight md:text-4xl mt-2">
-            <span className="block text-white">
+            <span className="block text-slate-900">
               <MagicalGlowReveal>My Career</MagicalGlowReveal>
             </span>
             <span className="block text-outline-orange mt-1">
@@ -208,7 +244,7 @@ export default function ExperienceSection() {
       </div>
 
       {/* Vertical timeline track */}
-      <div className="relative border-l border-zinc-800/80 ml-4 md:ml-6 flex flex-col gap-12">
+      <div className="relative border-l border-slate-300 ml-4 md:ml-6 flex flex-col gap-12">
         {EXPERIENCE.map((exp, idx) => (
           <RoleBlock key={idx} exp={exp} />
         ))}

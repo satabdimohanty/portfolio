@@ -16,7 +16,7 @@ import MagicalScrollEffects from "../src/componets/magical-scroll-effects";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-neutral-950 text-zinc-300">
+    <main className="relative min-h-screen bg-[#f4f6f9] text-slate-700">
       <MagicalScrollEffects />
 
       {/* Navbar stays outside ScrollReveal — it must be visible immediately,
@@ -45,8 +45,6 @@ export default function Home() {
       <ScrollReveal direction="up">
         <AIDevelopmentSection />
       </ScrollReveal>
-
-
 
       <ScrollReveal direction="up">
         <ProjectsSection />

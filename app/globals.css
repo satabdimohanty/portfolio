@@ -3,12 +3,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050505;
-  --foreground: #d4d4d8;
+  --background: #f4f6f9;
+  --foreground: #1e293b;
   --color-brand-accent-light: #10b981;
   --color-brand-accent-dark: #059669;
-  --color-badge-bg: #111216;
-  --color-card-bg: #18181b;
+  --color-badge-bg: #f1f5f9;
+  --color-card-bg: #ffffff;
 }
 
 @theme {
@@ -24,22 +24,29 @@
   --color-brand-accent-light: #10b981;
   --color-brand-accent-dark: #059669;
 
-  /* Premium dark grey overrides for standard classes (supporting black grid page) */
-  --color-neutral-950: #050505;
-  --color-zinc-950: #09090b;
-  --color-zinc-900: #141417;
-  --color-zinc-800: #1e1e24;
-  --color-zinc-700: #2a2a30;
-  --color-black: #000000;
+  /* Clear light shade surface tokens */
+  --color-neutral-950: #f4f6f9;
+  --color-zinc-950: #ffffff;
+  --color-zinc-900: #f1f5f9;
+  --color-zinc-800: #e2e8f0;
+  --color-zinc-700: #cbd5e1;
+  --color-black: #0f172a;
 
   /* Custom semantic colors */
-  --color-badge-bg: #111216;
-  --color-card-bg: #18181b;
+  --color-badge-bg: #f1f5f9;
+  --color-card-bg: #ffffff;
 }
 
 html {
+  font-size: 17px;
   scroll-behavior: auto;
   background-color: var(--background);
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
 }
 
 /* Lenis smooth scrolling core styles */
@@ -66,14 +73,13 @@ html.lenis body {
 
 body {
   overflow-x: hidden;
-  background-color: #050505;
+  background-color: #f4f6f9;
   background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    radial-gradient(circle at 50% 30%, #06241b 0%, #050505 85%);
-  background-size: 45px 45px, 45px 45px, 100% 100%;
+    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 45px 45px, 45px 45px;
   background-attachment: fixed;
-  color: #d4d4d8;
+  color: #334155;
   font-family: var(--font-sans);
 }
 
@@ -82,51 +88,17 @@ body {
   -webkit-text-stroke: 2px #c2692a;
 }
 
-/* Magical Gradient Texture Utilities */
+/* Clear White Card & Navbar Surfaces */
 .magical-card-texture {
-  background: linear-gradient(135deg, #059669 0%, #023e2f 100%);
+  background: #ffffff;
   position: relative;
   overflow: hidden;
-}
-
-.magical-card-texture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(255, 255, 255, 0.4) 0px,
-    rgba(255, 255, 255, 0.4) 1px,
-    transparent 1px,
-    transparent 4px
-  );
 }
 
 .magical-navbar-texture {
-  background: linear-gradient(135deg, rgba(5, 150, 105, 0.95) 0%, rgba(2, 62, 47, 0.98) 100%);
+  background: rgba(255, 255, 255, 0.95);
   position: relative;
   overflow: hidden;
-}
-
-.magical-navbar-texture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.04;
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(255, 255, 255, 0.4) 0px,
-    rgba(255, 255, 255, 0.4) 1px,
-    transparent 1px,
-    transparent 4px
-  );
 }
 
 .font-cursive {
@@ -139,17 +111,17 @@ body {
   font-family: var(--font-cursive-sacramento), cursive !important;
 }
 
-/* Custom premium scrollbar styling */
+/* Custom scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e1e24;
+  background: #cbd5e1;
   border-radius: 4px;
-  border: 1px solid #141417;
+  border: 1px solid #e2e8f0;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #10b981;
@@ -178,9 +150,9 @@ body {
 
 .animating-gradient-border-wrapper {
   position: relative;
-  padding: 1.5px;
+  padding: 1px;
   overflow: hidden;
-  background-color: #050505; /* Solid dark backing */
+  background-color: #e2e8f0;
   isolation: isolate;
 }
 
@@ -195,8 +167,8 @@ body {
     from 0deg,
     transparent 0deg,
     transparent 90deg,
-    #10b981 180deg,
-    #8b5cf6 270deg,
+    #cbd5e1 180deg,
+    #94a3b8 270deg,
     transparent 360deg
   );
   animation: border-spin 8s linear infinite;
@@ -205,9 +177,7 @@ body {
 
 .animating-gradient-border-inner {
   position: relative;
-  background-color: #0e1118;
-  background-image: linear-gradient(135deg, #0e1118 0%, #071710 50%, #090c12 100%);
-  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.95);
+  background-color: #ffffff;
   width: 100%;
   overflow: hidden;
 }
@@ -216,7 +186,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.003) 50%, transparent 50%);
+  background-image: linear-gradient(rgba(15, 23, 42, 0.006) 50%, transparent 50%);
   background-size: 100% 4px;
   pointer-events: none;
   z-index: 5;
@@ -225,7 +195,6 @@ body {
 .animating-ambient-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.22) 0%, transparent 65%);
-  animation: ambient-breath 10s ease-in-out infinite;
+  background: transparent;
   pointer-events: none;
 }

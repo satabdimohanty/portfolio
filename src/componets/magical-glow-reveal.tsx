@@ -83,7 +83,7 @@ export default function MagicalGlowReveal({
               transform: isVisible ? "translateY(0)" : "translateY(6px)",
               textShadow: isVisible
                 ? "none"
-                : "0 0 10px rgba(16, 185, 129, 0.8), 0 0 20px rgba(167, 139, 250, 0.4)",
+                : "0 2px 8px rgba(15, 23, 42, 0.12)",
               transitionProperty: isVisible ? "opacity, filter, transform" : "none",
               transitionDuration: isVisible ? "600ms" : "0ms",
               transitionTimingFunction: isVisible ? "cubic-bezier(0.16, 1, 0.3, 1)" : "ease",

@@ -1,6 +1,6 @@
 // about-me.tsx
 
-const SKILL_CATEGORIES = ["Languages", "Frameworks", "AI_Assisted", "Tools"];
+const SKILL_CATEGORIES = ["Languages", "Frameworks", "SharePoint_CMS", "Tools"];
 
 const TECH_STACK = {
   Languages: [
@@ -11,33 +11,42 @@ const TECH_STACK = {
     { name: "SQL", color: "#00758F" }
   ],
   Frameworks: [
-    { name: "Next.js", color: "#FFFFFF" },
-    { name: "React.js", color: "#61DAFB" },
-    { name: "Node.js", color: "#339933" },
+    { name: "Next.js", color: "#0F172A" },
+    { name: "React.js", color: "#0284C7" },
+    { name: "Node.js", color: "#15803D" },
+    { name: ".NET Core", color: "#512BD4" },
     { name: "Redux Toolkit", color: "#764ABC" },
-    { name: "Tailwind CSS", color: "#38BDF8" }
+    { name: "Context API", color: "#0284C7" },
+    { name: "Tailwind CSS", color: "#0284C7" }
   ],
-  AI_Assisted: [
-    { name: "GitHub Copilot", color: "#FFFFFF" },
-    { name: "Cursor AI", color: "#38BDF8" },
-    { name: "Claude AI", color: "#D97706" },
-    { name: "ChatGPT", color: "#10B981" }
+  SharePoint_CMS: [
+    { name: "SharePoint Online", color: "#038387" },
+    { name: "SPFx", color: "#059669" },
+    { name: "Fluent UI", color: "#0078D4" },
+    { name: "PnP JS", color: "#0284C7" },
+    { name: "SPHttpClient", color: "#0284C7" },
+    { name: "SharePoint REST API", color: "#EA580C" },
+    { name: "Sanity CMS", color: "#E11D48" },
+    { name: "html2canvas & jsPDF", color: "#7C3AED" }
   ],
   Tools: [
-    { name: "Git & GitHub", color: "#F05032" },
-    { name: "VS Code", color: "#007ACC" },
-    { name: "Visual Studio", color: "#5C2D91" },
-    { name: "Postman", color: "#FF6C37" },
+    { name: "MongoDB", color: "#15803D" },
+    { name: "MySQL", color: "#0369A1" },
+    { name: "Prisma ORM", color: "#0F172A" },
+    { name: "REST APIs", color: "#EA580C" },
+    { name: "Figma UI/UX", color: "#9333EA" },
+    { name: "Git & GitHub", color: "#EA580C" },
+    { name: "Postman", color: "#EA580C" },
     { name: "Jira", color: "#0052CC" },
-    { name: "Antigravity", color: "#10B981" }
+    { name: "VS Code", color: "#007ACC" }
   ]
 };
 
 const CATEGORY_DESCRIPTIONS = {
-  Languages: "Core development scripting languages, styling specifications, object-oriented backends, and relational database query syntaxes.",
-  Frameworks: "Modern frontend frameworks, component-driven client-side libraries, Javascript runtimes, global state managers, and utility styling sheets.",
-  AI_Assisted: "Paired coding models, interactive terminal assistants, logic design checkers, and code-indexing developer environments.",
-  Tools: "Version control systems, compiler environments, API sandbox utilities, project tracking portals, and AI agent platforms."
+  Languages: "Core web languages, styling, and backend/database fundamentals.",
+  Frameworks: "Frontend frameworks, state management, and backend runtime tools.",
+  SharePoint_CMS: "SharePoint Online (SPFx) web parts, REST integrations, Sanity CMS, and PDF export.",
+  Tools: "Databases, API testing, design handoff, version control, and daily dev tools."
 };
 
 // Dossier facts configured directly below
@@ -175,13 +184,17 @@ function getTechLogo(name: string, color: string) {
         </svg>
       );
     case "SharePoint":
+    case "SharePoint Online":
       return (
-        <svg {...svgProps} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          <path d="M2 12h20" />
+        <svg {...svgProps} viewBox="0 0 24 24">
+          <circle cx="13.5" cy="7.5" r="5.5" fill="#036C70" />
+          <circle cx="17.5" cy="14" r="4.5" fill="#1A9BA1" />
+          <circle cx="12" cy="18" r="4" fill="#37C6D0" />
+          <rect x="2" y="6" width="12" height="12" rx="2" fill="#038387" />
+          <path d="M5.6 14.3c.5.3 1.2.5 1.8.5.9 0 1.4-.4 1.4-1 0-.5-.3-.8-1.3-1.2-1.3-.4-2-1-2-2.1 0-1.2 1-2 2.5-2 .8 0 1.4.2 1.8.4l-.4 1.1c-.3-.2-.8-.4-1.4-.4-.8 0-1.2.4-1.2.9 0 .5.4.8 1.4 1.1 1.3.5 1.9 1.1 1.9 2.2 0 1.2-1 2.1-2.7 2.1-.8 0-1.6-.2-2-.5l.2-1.1z" fill="#FFFFFF" />
         </svg>
       );
+    case "SPFx":
     case "SPFx Development":
       return (
         <svg {...svgProps} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -190,19 +203,66 @@ function getTechLogo(name: string, color: string) {
           <line x1="12" y1="2" x2="12" y2="22" />
         </svg>
       );
-    case "Figma UI/UX":
+    case "Fluent UI":
       return (
-        <svg {...svgProps} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 22a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />
-          <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />
-          <path d="M7 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />
-          <path d="M17 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />
+        <svg {...svgProps} viewBox="0 0 24 24">
+          <rect x="2" y="2" width="9" height="9" rx="1.5" fill="#0078D4" />
+          <rect x="13" y="2" width="9" height="9" rx="1.5" fill="#50E6FF" />
+          <rect x="2" y="13" width="9" height="9" rx="1.5" fill="#28A8EA" />
+          <rect x="13" y="13" width="9" height="9" rx="1.5" fill="#1490DF" />
         </svg>
       );
-    case "Cursor AI":
+    case "Sanity CMS":
+      return (
+        <svg {...svgProps} viewBox="0 0 24 24" fill="#F03E2F">
+          <rect width="24" height="24" rx="5" fill="#F03E2F" />
+          <path d="M16.1 9.2c-.3-1.4-1.6-2.4-3.7-2.4-2.1 0-3.6 1-3.6 2.7 0 1.5 1.1 2.2 3.1 2.7l1.3.3c1.2.3 1.7.6 1.7 1.2 0 .7-.8 1.2-2.1 1.2-1.4 0-2.3-.6-2.5-1.6l-1.9.4c.3 1.8 1.9 2.9 4.4 2.9 2.5 0 4.1-1.1 4.1-2.9 0-1.5-1-2.3-3.1-2.8l-1.4-.3c-1.1-.3-1.6-.6-1.6-1.1 0-.7.7-1.1 1.8-1.1 1.1 0 1.8.5 2 1.2l1.9-.4z" fill="#FFFFFF" />
+        </svg>
+      );
+    case "SharePoint REST API":
       return (
         <svg {...svgProps} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
+          <rect x="2" y="2" width="20" height="8" rx="2" />
+          <rect x="2" y="14" width="20" height="8" rx="2" />
+          <line x1="6" y1="6" x2="6" y2="6.01" />
+          <line x1="6" y1="18" x2="6" y2="18.01" />
+        </svg>
+      );
+    case "html2canvas & jsPDF":
+      return (
+        <svg {...svgProps} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="9" y1="15" x2="15" y2="15" />
+        </svg>
+      );
+    case "Figma UI/UX":
+      return (
+        <svg {...svgProps} viewBox="0 0 24 24">
+          <path d="M8.5 2A3.5 3.5 0 0 0 5 5.5 3.5 3.5 0 0 0 8.5 9H12V2H8.5z" fill="#F24E1E" />
+          <path d="M12 2v7h3.5a3.5 3.5 0 1 0 0-7H12z" fill="#FF7262" />
+          <path d="M12 12.5A3.5 3.5 0 1 1 15.5 9 3.5 3.5 0 0 1 12 12.5z" fill="#1ABCFE" />
+          <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z" fill="#A259FF" />
+          <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5A3.5 3.5 0 1 1 5 19.5z" fill="#0ACF83" />
+        </svg>
+      );
+    case "Postman":
+      return (
+        <svg {...svgProps} viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" fill="#FF6C37" />
+          <path d="M16.2 7.8l-5.6 5.6-1.8-1.8-1.2 1.2 3 3 6.8-6.8-1.2-1.2z" fill="#FFFFFF" />
+        </svg>
+      );
+    case "Jira":
+      return (
+        <svg {...svgProps} viewBox="0 0 24 24" fill="#2684FF">
+          <path d="M11.53 2c0 2.4 1.97 4.35 4.35 4.35h1.78v1.7c0 2.4 1.94 4.34 4.34 4.35V2.84a.84.84 0 0 0-.84-.84H11.53zM6.77 6.8a4.362 4.362 0 0 0 4.34 4.34h1.8v1.72a4.362 4.362 0 0 0 4.34 4.34V7.63a.84.84 0 0 0-.83-.83H6.77zM2 11.6c0 2.4 1.95 4.34 4.35 4.35h1.78v1.72c0 2.4 1.94 4.34 4.34 4.34v-9.57a.84.84 0 0 0-.84-.84H2z" />
+        </svg>
+      );
+    case "VS Code":
+      return (
+        <svg {...svgProps} viewBox="0 0 24 24" fill="#007ACC">
+          <path d="M17.5 2L8.7 10.1 4.2 6.6 2 7.7v8.6l2.2 1.1 4.5-3.5 8.8 8.1 4.5-2.1V4.1L17.5 2zm0 4.3v11.4l-6.1-5.7 6.1-5.7z" />
         </svg>
       );
     case "ESLint Linting":
@@ -228,26 +288,23 @@ function getTechLogo(name: string, color: string) {
 
 export default function AboutSection() {
   return (
-    <div className="bg-neutral-950 text-zinc-300 relative overflow-hidden py-12 sm:py-16">
-      {/* Background glow blobs */}
-      <div className="absolute top-[35%] left-[-10%] w-[500px] h-[500px] bg-gradient-to-tr from-brand-accent-light/8 to-brand-accent-dark/4 blur-[85px] rounded-full pointer-events-none z-0" />
-
+    <div className="bg-transparent text-slate-700 relative overflow-hidden py-6 sm:py-8">
       {/* Biography Section */}
       <section id="about" className="mx-auto max-w-5xl px-6 lg:px-0 relative z-10">
         <div 
-          className="rounded-xl border border-zinc-800/80 magical-card-texture p-8 md:p-10 shadow-xl"
+          className="rounded-xl border border-slate-200 magical-card-texture p-8 md:p-10 shadow-lg"
         >
           {/* Dossier Header */}
-          <div className="flex flex-wrap items-center justify-between border-b border-white/10 pb-4 mb-8 gap-4">
+          <div className="flex flex-wrap items-center justify-between border-b border-slate-200 pb-4 mb-8 gap-4">
             <div className="flex items-center gap-3">
-              {/* AI Assistant / Developer Icon */}
+              {/* Developer Icon */}
               <svg
                 width="24"
                 height="28"
                 viewBox="0 0 52 61"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="text-brand-accent-light"
+                className="text-emerald-600"
               >
                 <path
                   d="M26 10C26 21 21 26 10 26C21 26 26 31 26 42C26 31 31 26 42 26C31 26 26 21 26 10Z"
@@ -259,7 +316,7 @@ export default function AboutSection() {
                 <circle cx="26" cy="26" r="4.5" fill="currentColor" />
               </svg>
               <h3 className="font-syne text-3xl font-extrabold uppercase leading-none tracking-tight md:text-4xl">
-                <span className="block text-white">About</span>
+                <span className="block text-slate-900">About</span>
                 <span className="block text-outline-orange mt-1">Me</span>
               </h3>
             </div>
@@ -273,85 +330,83 @@ export default function AboutSection() {
                 {/* Rotating outer ring */}
                 <svg
                   viewBox="0 0 100 100"
-                  className="absolute inset-0 w-full h-full text-brand-accent-light animate-[spin_12s_linear_infinite] opacity-60"
+                  className="absolute inset-0 w-full h-full text-emerald-500 animate-[spin_12s_linear_infinite] opacity-60"
                 >
                   <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" fill="none" />
                 </svg>
                 {/* Rotating inner ring (opposite direction) */}
                 <svg
                   viewBox="0 0 100 100"
-                  className="absolute inset-0 w-full h-full text-brand-accent-dark animate-[spin_8s_linear_infinite_reverse] opacity-40"
+                  className="absolute inset-0 w-full h-full text-emerald-600 animate-[spin_8s_linear_infinite_reverse] opacity-40"
                 >
                   <circle cx="50" cy="50" r="38" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" fill="none" />
                   <path d="M 50 12 A 38 38 0 0 1 88 50" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" fill="none" />
                   <path d="M 50 88 A 38 38 0 0 1 12 50" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" fill="none" />
                 </svg>
                 {/* Steady core ring with initials */}
-                <div className="relative w-24 h-24 rounded-full border border-white/10 bg-zinc-950/80 flex items-center justify-center shadow-inner shadow-brand-accent-light/10">
-                  <span className="font-serif text-3xl italic font-bold text-white tracking-wide">SM</span>
+                <div className="relative w-24 h-24 rounded-full border border-slate-200 bg-white flex items-center justify-center shadow-sm">
+                  <span className="font-serif text-3xl italic font-bold text-slate-900 tracking-wide">SM</span>
                 </div>
-                {/* Neon glow effect behind avatar */}
-                <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-brand-accent-light/5 to-brand-accent-dark/5 blur-[25px] pointer-events-none -z-10" />
               </div>
 
               {/* Quick Metrics grid */}
               <div className="grid grid-cols-2 gap-3 w-full">
                 {/* Location Card */}
-                <div className="rounded-xl border border-zinc-800/80 bg-badge-bg p-3 flex items-center gap-3">
-                  <svg className="w-5 h-5 text-brand-accent-light shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <div className="rounded-xl border border-slate-200 bg-slate-100/80 p-3 flex items-center gap-3">
+                  <svg className="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <circle cx="12" cy="11" r="3" />
                   </svg>
                   <div>
-                    <div className="font-sans text-xs sm:text-[12px] font-bold text-white">Bhubaneswar, IN</div>
-                    <div className="text-[9px] uppercase tracking-wider text-zinc-400 mt-0.5">Location</div>
+                    <div className="font-sans text-sm font-bold text-slate-900">Bhubaneswar, IN</div>
+                    <div className="text-[11px] uppercase tracking-wider text-slate-500 mt-0.5">Location</div>
                   </div>
                 </div>
 
                 {/* Experience Card */}
-                <div className="rounded-xl border border-zinc-800/80 bg-badge-bg p-3 flex items-center gap-3">
-                  <svg className="w-5 h-5 text-brand-accent-light shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <div className="rounded-xl border border-slate-200 bg-slate-100/80 p-3 flex items-center gap-3">
+                  <svg className="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 00-2 2z" />
                   </svg>
                   <div>
-                    <div className="font-sans text-xs sm:text-[12px] font-bold text-white">Professional</div>
-                    <div className="text-[9px] uppercase tracking-wider text-zinc-400 mt-0.5">Experience</div>
+                    <div className="font-sans text-sm font-bold text-slate-900">3+ Years</div>
+                    <div className="text-[11px] uppercase tracking-wider text-slate-500 mt-0.5">Experience</div>
                   </div>
                 </div>
 
                 {/* Education Card */}
-                <div className="rounded-xl border border-zinc-800/80 bg-badge-bg p-3 flex items-center gap-3">
-                  <svg className="w-5 h-5 text-brand-accent-light shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <div className="rounded-xl border border-slate-200 bg-slate-100/80 p-3 flex items-center gap-3">
+                  <svg className="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
                     <path strokeLinecap="round" strokeLinejoin="round" d="M21 12v7a2 2 0 01-2 2h-3" />
                   </svg>
                   <div>
-                    <div className="font-sans text-xs sm:text-[12px] font-bold text-white">MCA (BPUT)</div>
-                    <div className="text-[9px] uppercase tracking-wider text-zinc-400 mt-0.5">Education</div>
+                    <div className="font-sans text-sm font-bold text-slate-900">MCA (BPUT)</div>
+                    <div className="text-[11px] uppercase tracking-wider text-slate-500 mt-0.5">Education</div>
                   </div>
                 </div>
 
                 {/* Availability Card */}
-                <div className="rounded-xl border border-zinc-800/80 bg-badge-bg p-3 flex items-center gap-3">
-                  <svg className="w-5 h-5 text-brand-accent-light shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <div className="rounded-xl border border-slate-200 bg-slate-100/80 p-3 flex items-center gap-3">
+                  <svg className="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="10" />
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12h19.5M12 2.25a15.3 15.3 0 014 9.75 15.3 15.3 0 01-4 9.75 15.3 15.3 0 01-4-9.75 15.3 15.3 0 014-9.75z" />
                   </svg>
                   <div>
-                    <div className="font-sans text-xs sm:text-[12px] font-bold text-white">Full-Time / Remote</div>
-                    <div className="text-[9px] uppercase tracking-wider text-zinc-400 mt-0.5">Availability</div>
+                    <div className="font-sans text-sm font-bold text-slate-900">Full-Time / Remote</div>
+                    <div className="text-[11px] uppercase tracking-wider text-slate-500 mt-0.5">Availability</div>
                   </div>
                 </div>
 
                 {/* Relocation Card */}
-                <div className="rounded-xl border border-zinc-800/80 bg-badge-bg p-3 flex items-center gap-3 col-span-2">
-                  <svg className="w-5 h-5 text-brand-accent-light shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <div className="rounded-xl border border-slate-200 bg-slate-100/80 p-3 flex items-center gap-3 col-span-2">
+                  <svg className="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                   </svg>
                   <div>
-                    <div className="font-sans text-xs sm:text-[12px] font-bold text-white">Ready to Relocate / Flexible</div>
-                    <div className="text-[9px] uppercase tracking-wider text-zinc-400 mt-0.5">Relocation</div>
+                    <div className="font-sans text-sm font-bold text-slate-900">Ready to Relocate / Flexible</div>
+                    <div className="text-[11px] uppercase tracking-wider text-slate-500 mt-0.5">Relocation</div>
                   </div>
                 </div>
               </div>
@@ -359,17 +414,20 @@ export default function AboutSection() {
 
             {/* Right Column: Biography Copy & Standardized Social Action Badges */}
             <div className="flex flex-col gap-6 justify-center">
-              <div className="inline-flex flex-col sm:flex-row sm:items-center gap-3.5 border border-white/10 bg-zinc-950/50 backdrop-blur-md px-6 py-3 rounded-2xl sm:rounded-full w-fit">
-                <span className="text-[10px] uppercase font-mono tracking-widest text-neutral-950 font-bold bg-emerald-400 px-3 py-1 rounded-full shrink-0 w-fit">
-                  Philosophy
+              <div className="inline-flex flex-col sm:flex-row sm:items-center gap-3.5 border border-slate-200 bg-slate-100/80 px-6 py-3 rounded-2xl sm:rounded-full w-fit">
+                <span className="text-[10px] uppercase font-mono tracking-widest text-white font-bold bg-emerald-600 px-3 py-1 rounded-full shrink-0 w-fit">
+                  Focus
                 </span>
-                <div className="text-sm sm:text-base text-zinc-100 leading-normal">
-                  My approach to the work is <span className="font-serif italic text-emerald-300 font-medium">logic, consistency, and rationality</span>
+                <div className="text-sm sm:text-base text-slate-700 leading-normal">
+                  Clean code, steady performance, and <span className="font-serif italic text-emerald-700 font-semibold">practical, responsive UI</span>
                 </div>
               </div>
 
-              <p className="text-zinc-100 text-[13px] sm:text-sm leading-relaxed">
-                I'm <strong className="text-white font-semibold">Satabdi Mohanty</strong>, a <strong className="text-white font-semibold">Frontend Developer</strong> with <strong className="text-emerald-200 font-semibold">professional experience</strong> in web application development. I'm passionate about building clean, performant, and responsive interfaces with strict attention to pixel-perfection. Currently, I am a Software Associate at <strong className="text-white font-semibold">Softree Technology</strong>, focusing on modern web development stacks like <strong className="text-white font-semibold">React, Next.js, and TypeScript</strong>. Writing clean, maintainable logic and optimized user-centric flows are at the core of my development philosophy.
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                I'm <strong className="text-slate-900 font-semibold">Satabdi Mohanty</strong>, a <strong className="text-slate-900 font-semibold">Software Associate</strong> at <strong className="text-slate-900 font-semibold">Softree Technology Pvt. Ltd.</strong> with 3+ years of experience building web applications. Most of my day-to-day work is in <strong className="text-slate-900 font-semibold">Next.js, React.js, TypeScript, JavaScript, and Tailwind CSS</strong>.
+              </p>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                I have worked on platforms like <strong className="text-slate-900 font-semibold">Noteved</strong> (student dashboards, study resources, and REST APIs with Node.js, MongoDB, and MySQL), <strong className="text-slate-900 font-semibold">Sanity CMS</strong> websites, and custom <strong className="text-emerald-700 font-semibold">SharePoint Online</strong> tools—including an SPFx Application Customizer that converts Site Pages to PDF using <strong className="text-slate-900 font-semibold">Fluent UI, PnP JS, SPHttpClient, html2canvas, and jsPDF</strong>.
               </p>
               
               {/* Social Links Row */}
@@ -379,7 +437,7 @@ export default function AboutSection() {
                     title: "GitHub", 
                     href: "https://github.com/satabdimohanty", 
                     icon: (
-                      <svg className="w-3.5 h-3.5 text-brand-accent-light group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
                         <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
                       </svg>
                     ) 
@@ -388,7 +446,7 @@ export default function AboutSection() {
                     title: "LinkedIn", 
                     href: "https://www.linkedin.com/in/satabdi-mohanty-561649218/", 
                     icon: (
-                      <svg className="w-3.5 h-3.5 text-brand-accent-light group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-3.5 h-3.5 text-emerald-600 group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
                         <path fillRule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clipRule="evenodd" />
                       </svg>
                     ) 
@@ -402,7 +460,7 @@ export default function AboutSection() {
                     rel="noopener noreferrer"
                     className="group cursor-pointer rounded-lg bg-gradient-to-r from-brand-accent-light to-brand-accent-dark p-0.5 hover:scale-[1.02] transition-transform"
                   >
-                    <div className="flex items-center gap-2 rounded-md bg-badge-bg px-4 py-2 text-xs text-white group-hover:bg-gradient-to-r group-hover:from-brand-accent-light group-hover:to-brand-accent-dark transition-all font-sans font-semibold">
+                    <div className="flex items-center gap-2 rounded-md bg-white px-4 py-2 text-xs text-slate-800 group-hover:bg-gradient-to-r group-hover:from-brand-accent-light group-hover:to-brand-accent-dark group-hover:text-white transition-all font-sans font-semibold">
                       {social.icon}
                       <span className="font-sans font-semibold">{social.title}</span>
                     </div>
@@ -415,8 +473,8 @@ export default function AboutSection() {
       </section>
 
       {/* Skills Layout Section */}
-      <section id="skills" className="mx-auto mt-12 max-w-5xl px-6 lg:px-0 relative z-10 md:mt-20">
-        <div className="border-t border-white/5 pt-12">
+      <section id="skills" className="mx-auto mt-10 max-w-5xl px-6 lg:px-0 relative z-10 md:mt-12">
+        <div className="border-t border-slate-200 pt-8">
           {/* Circles icon */}
           <svg
             width="75"
@@ -424,24 +482,24 @@ export default function AboutSection() {
             viewBox="0 0 75 50"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="text-brand-accent-light"
+            className="text-emerald-600"
           >
             <circle cx="25" cy="25" r="15" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
             <circle cx="50" cy="25" r="15" fill="currentColor" fillOpacity="0.1" stroke="currentColor" strokeWidth="2" />
           </svg>
           <h3 className="font-syne text-3xl font-extrabold uppercase leading-none tracking-tight md:text-4xl mt-4">
-            <span className="block text-white">My</span>
+            <span className="block text-slate-900">My</span>
             <span className="block text-outline-orange mt-1">Skills</span>
           </h3>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr]">
-          <div className="text-xl text-white">
-            <div className="font-sans font-semibold">I build things for the people</div>
-            <div className="font-serif font-normal italic text-zinc-400 text-2xl mt-1.5">Develop, Optimize, Deploy</div>
+          <div className="text-xl text-slate-900">
+            <div className="font-sans font-semibold">Practical web engineering</div>
+            <div className="font-serif font-normal italic text-slate-500 text-2xl mt-1.5">Build, Test, Ship</div>
           </div>
-          <div className="text-zinc-400 text-sm md:text-base leading-relaxed">
-            My primary stack is Next.js with React, TypeScript, and Tailwind CSS. I specialize in building highly responsive interfaces, optimizing rendering cycles, and translating designs into clean, modular codebases. I aim to build unique, performant web modules that guarantee complete user engagement.
+          <div className="text-slate-600 text-base leading-relaxed">
+            My main stack is Next.js, React.js, TypeScript, and Tailwind CSS, along with Node.js, Redux Toolkit, Sanity CMS, and SharePoint Online (SPFx). I care about responsive layouts, SEO, cross-browser testing, and maintainable code.
           </div>
         </div>
 
@@ -454,27 +512,27 @@ export default function AboutSection() {
             return (
               <div
                 key={category}
-                className="flex flex-col justify-between rounded-xl border border-zinc-800/80 magical-card-texture p-6 hover:border-brand-accent-light/30 hover:shadow-lg hover:shadow-brand-accent-light/5 transition-all duration-300"
+                className="flex flex-col justify-between rounded-xl border border-slate-200 magical-card-texture p-6 shadow-sm hover:border-emerald-500/40 hover:shadow-md transition-all duration-300"
               >
                 <div>
                   {/* Card Header */}
-                  <div className="flex items-center justify-between border-b border-white/5 pb-3 mb-4">
-                    <span className="font-sans text-[9px] uppercase tracking-widest text-[#8e9bb4] font-semibold">
+                  <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 mb-4">
+                    <span className="font-sans text-[11px] uppercase tracking-widest text-slate-500 font-semibold">
                       Category 0{idx + 1}
                     </span>
-                    <span className="font-sans text-[10px] font-semibold text-brand-accent-light tracking-wider uppercase">
-                      {category === "AI_Assisted" ? "AI Assisted" : category}
+                    <span className="font-sans text-xs font-semibold text-emerald-700 tracking-wider uppercase">
+                      {category === "SharePoint_CMS" ? "SharePoint & CMS" : category}
                     </span>
                   </div>
 
                   {/* Card Title & Description */}
-                  <h4 className="text-white font-sans font-semibold text-base mb-2">
+                  <h4 className="text-slate-900 font-sans font-semibold text-lg mb-2">
                     {category === "Languages" && "Programming Languages"}
-                    {category === "Frameworks" && "Frameworks & Runtimes"}
-                    {category === "AI_Assisted" && "AI-Assisted Development"}
-                    {category === "Tools" && "Development & Project Tools"}
+                    {category === "Frameworks" && "Frameworks, State & Styling"}
+                    {category === "SharePoint_CMS" && "SharePoint Online (SPFx) & CMS"}
+                    {category === "Tools" && "Databases, APIs & Dev Tools"}
                   </h4>
-                  <p className="text-zinc-100 text-xs sm:text-[13px] leading-relaxed mb-6">
+                  <p className="text-slate-600 text-sm leading-relaxed mb-6">
                     {description}
                   </p>
                 </div>
@@ -484,13 +542,13 @@ export default function AboutSection() {
                   {techList.map((tech) => (
                     <div
                       key={tech.name}
-                      className="group flex items-center gap-2 rounded-lg border border-zinc-800/60 bg-badge-bg px-2.5 py-1.5 cursor-default"
+                      className="group flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-100/80 px-2.5 py-1.5 cursor-default"
                       style={{
                         transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.borderColor = tech.color + "50";
-                        e.currentTarget.style.boxShadow = `0 2px 10px ${tech.color}10`;
+                        e.currentTarget.style.borderColor = tech.color + "70";
+                        e.currentTarget.style.boxShadow = `0 2px 10px ${tech.color}18`;
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.borderColor = "";
@@ -498,7 +556,7 @@ export default function AboutSection() {
                       }}
                     >
                       {getTechLogo(tech.name, tech.color)}
-                      <span className="font-mono text-[10px] sm:text-xs text-zinc-300 font-semibold group-hover:text-white transition-colors">
+                      <span className="font-mono text-xs sm:text-sm text-slate-700 font-semibold group-hover:text-slate-950 transition-colors">
                         {tech.name}
                       </span>
                     </div>

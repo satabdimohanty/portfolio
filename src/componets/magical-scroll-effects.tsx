@@ -96,7 +96,7 @@ export default function MagicalScrollEffects() {
     window.addEventListener("resize", resizeCanvas);
 
     // Initialize Particles
-    const colors = ["#10b981", "#34d399", "#a78bfa", "#c084fc", "#ffffff"];
+    const colors = ["#10b981", "#059669", "#8b5cf6", "#64748b", "#34d399"];
     particles = Array.from({ length: maxParticles }).map(() => {
       const size = Math.random() * 2 + 0.5;
       const baseAlpha = Math.random() * 0.4 + 0.1;
@@ -196,7 +196,7 @@ export default function MagicalScrollEffects() {
 
     // Spawn Sparkles at target coordinates (Syntax/Code symbols)
     const spawnSparkles = (x: number, y: number, count: number, forceMultiplier: number) => {
-      const sparkleColors = ["#10b981", "#34d399", "#a78bfa", "#e879f9", "#ffffff"];
+      const sparkleColors = ["#10b981", "#059669", "#7c3aed", "#0284c7", "#475569"];
       const codeSymbols = ["{ }", "( )", "< />", "[ ]", "=>", ";", "const", "fn", "</>", "&&", "||", "++"];
       
       for (let i = 0; i < count; i++) {
@@ -389,51 +389,27 @@ export default function MagicalScrollEffects() {
       {/* Canvas for Particles & Sparkle Trail */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full opacity-70" />
 
-      {/* ── BACKGROUND PARALLAX BLOBS (Z-INDEX SHIFTED BEHIND CONTENT) ── */}
-      <div className="absolute inset-0 -z-50 overflow-hidden pointer-events-none opacity-40">
-        {/* Soft floating emerald blob */}
-        <div
-          ref={blob1Ref}
-          className="absolute rounded-full w-[45vw] h-[45vw] blur-[140px] bg-emerald-500/5 transition-transform duration-300 ease-out"
-          style={{
-            top: "15%",
-            left: "5%",
-            transform: "translateY(0px)",
-          }}
-        />
-        {/* Soft floating violet blob */}
-        <div
-          ref={blob2Ref}
-          className="absolute rounded-full w-[40vw] h-[40vw] blur-[150px] bg-violet-500/5 transition-transform duration-300 ease-out"
-          style={{
-            bottom: "10%",
-            right: "5%",
-            transform: "translateY(0px)",
-          }}
-        />
-      </div>
-
       {/* ── RIGHT-SIDE SCROLL PROGRESS INDICATOR (MAGICAL WAND) ── */}
       <div className="pointer-events-auto fixed right-4 top-[50%] z-50 flex -translate-y-[50%] flex-col items-center gap-1.5 md:right-7 max-sm:hidden">
         {/* Wand Top Tip */}
-        <div className="h-1.5 w-1.5 rotate-45 border border-emerald-400 bg-neutral-950 opacity-40" />
+        <div className="h-1.5 w-1.5 rotate-45 border border-emerald-500 bg-white opacity-70" />
 
         {/* Vertical track line */}
-        <div className="relative h-[65vh] w-[1px] bg-white/5">
+        <div className="relative h-[65vh] w-[1px] bg-slate-300/70">
           {/* Active Progress fill line */}
           <div
             ref={progressFillRef}
-            className="absolute top-0 w-[1px] bg-gradient-to-b from-violet-500 to-emerald-400"
+            className="absolute top-0 w-[1px] bg-gradient-to-b from-violet-500 to-emerald-500"
             style={{ height: "0%" }}
           />
 
           {/* Magical Floating Orb / Crystal */}
           <div
             ref={orbRef}
-            className="absolute left-1/2 h-3.5 w-3.5 -translate-x-[50%] -translate-y-[50%] rounded-full border border-emerald-400 bg-neutral-950 shadow-[0_0_12px_rgba(16,185,129,0.7)] transition-all duration-75"
+            className="absolute left-1/2 h-3.5 w-3.5 -translate-x-[50%] -translate-y-[50%] rounded-full border border-emerald-500 bg-white shadow-sm transition-all duration-75"
             style={{
               top: "0%",
-              background: `radial-gradient(circle at 35% 35%, #fff 0%, #10b981 60%, #064e3b 100%)`,
+              background: `radial-gradient(circle at 35% 35%, #fff 0%, #10b981 60%, #059669 100%)`,
             }}
           />
 
@@ -450,16 +426,16 @@ export default function MagicalScrollEffects() {
               >
                 {/* Dot */}
                 <div
-                  className={`h-1.5 w-1.5 rounded-full border border-transparent transition-all duration-300 group-hover:scale-125 group-hover:border-emerald-400 group-hover:bg-emerald-400 ${
+                  className={`h-1.5 w-1.5 rounded-full border border-transparent transition-all duration-300 group-hover:scale-125 group-hover:border-emerald-500 group-hover:bg-emerald-500 ${
                     isActive
-                      ? "scale-110 border-emerald-400 bg-emerald-400 shadow-[0_0_8px_#10b981]"
-                      : "bg-white/20"
+                      ? "scale-110 border-emerald-500 bg-emerald-500"
+                      : "bg-slate-400/60"
                   }`}
                 />
 
                 {/* Section title hover badge (Slide in left) */}
-                <div className="absolute right-6 scale-90 opacity-0 bg-[#0c0c14]/90 border border-white/10 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono tracking-wider text-slate-300 pointer-events-none transition-all duration-200 group-hover:scale-100 group-hover:opacity-100 whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
-                  <span className="text-emerald-400 mr-1.5">✦</span>
+                <div className="absolute right-6 scale-90 opacity-0 bg-white/95 border border-slate-200 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono tracking-wider text-slate-700 pointer-events-none transition-all duration-200 group-hover:scale-100 group-hover:opacity-100 whitespace-nowrap shadow-[0_4px_16px_rgba(15,23,42,0.1)]">
+                  <span className="text-emerald-600 mr-1.5">✦</span>
                   {section.label}
                 </div>
               </button>
@@ -468,7 +444,7 @@ export default function MagicalScrollEffects() {
         </div>
 
         {/* Wand Bottom Tip */}
-        <div className="h-1.5 w-1.5 rotate-45 border border-violet-400 bg-neutral-950 opacity-40" />
+        <div className="h-1.5 w-1.5 rotate-45 border border-violet-500 bg-white opacity-70" />
       </div>
     </div>
   );

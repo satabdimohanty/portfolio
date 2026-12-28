@@ -66,9 +66,9 @@ export default function Navbar() {
       />
       {/* Floating Navbar Container */}
       <header className="fixed top-0 left-0 right-0 z-50 pt-4 px-4">
-        <div className="mx-auto w-fit flex items-center justify-center gap-4 magical-navbar-texture border border-zinc-800/80 py-2.5 px-5 shadow-[0_8px_32px_rgba(2,24,18,0.45),0_0_20px_rgba(16,185,129,0.15)] rounded-full backdrop-blur-md">
+        <div className="mx-auto w-fit flex items-center justify-center gap-4 magical-navbar-texture border border-slate-200 py-2.5 px-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] rounded-full backdrop-blur-md">
 
-          <nav className="hidden md:flex items-center gap-0.5 bg-zinc-900/30 border border-zinc-800/40 rounded-full p-0.5 backdrop-blur-sm">
+          <nav className="hidden md:flex items-center gap-0.5 bg-slate-100/80 border border-slate-200/80 rounded-full p-0.5 backdrop-blur-sm">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href.slice(1);
               return (
@@ -77,8 +77,8 @@ export default function Navbar() {
                   href={link.href}
                   className={`cursor-pointer rounded-full px-3 py-1.5 text-xs lg:text-sm font-mono font-bold tracking-wide transition-all duration-300 ${
                     isActive
-                      ? "text-white bg-gradient-to-r from-emerald-500/20 to-emerald-600/20 border border-emerald-500/35 shadow-[0_0_12px_rgba(16,185,129,0.15)]"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-900/40 border border-transparent"
+                      ? "text-emerald-800 bg-white border border-slate-200 shadow-xs"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-white/80 border border-transparent"
                   }`}
                 >
                   {link.label}
@@ -91,14 +91,14 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="#contact"
-              className="inline-flex group cursor-pointer rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 p-[1px] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_rgba(16,185,129,0.25)] active:scale-95"
+              className="inline-flex group cursor-pointer rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 p-[1px] transition-all duration-300 hover:scale-105 shadow-xs active:scale-95"
             >
-              <div className="flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-1.5 text-xs lg:text-sm font-mono font-medium tracking-wide text-white group-hover:bg-transparent transition-colors duration-300">
+              <div className="flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs lg:text-sm font-mono font-medium tracking-wide text-emerald-700 group-hover:bg-transparent group-hover:text-white transition-colors duration-300">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  className="h-3.5 w-3.5 text-zinc-300 group-hover:text-white transition-colors duration-300"
+                  className="h-3.5 w-3.5 text-emerald-600 group-hover:text-white transition-colors duration-300"
                 >
                   <path
                     fillRule="evenodd"
@@ -113,7 +113,7 @@ export default function Navbar() {
             {/* Mobile Hamburg menu button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex items-center justify-center h-10 w-10 shrink-0 rounded-full border border-brand-accent-light/30 bg-zinc-900/80 text-white md:hidden hover:border-brand-accent-light hover:text-brand-accent-light transition-all duration-300"
+              className="flex items-center justify-center h-10 w-10 shrink-0 rounded-full border border-emerald-500/30 bg-white text-slate-800 md:hidden hover:border-emerald-500 hover:text-emerald-600 transition-all duration-300"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? (
@@ -150,7 +150,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Navigation Menu */}
       <div
-        className={`fixed inset-0 z-40 bg-zinc-950/95 backdrop-blur-xl flex flex-col justify-center items-center gap-8 md:hidden transition-all duration-300 ${
+        className={`fixed inset-0 z-40 bg-white/95 backdrop-blur-xl flex flex-col justify-center items-center gap-8 md:hidden transition-all duration-300 ${
           mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
@@ -167,7 +167,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`font-mono text-2xl font-semibold tracking-tight transition-all duration-300 hover:scale-105 active:scale-95 ${
-                  isActive ? "text-emerald-500 scale-105" : "text-zinc-400 hover:text-white"
+                  isActive ? "text-emerald-600 scale-105" : "text-slate-600 hover:text-slate-900"
                 }`}
                 style={{ animationDelay: `${idx * 50}ms` }}
               >
@@ -184,7 +184,7 @@ export default function Navbar() {
             mobileMenuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
           }`}
         >
-          <div className="flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-2.5 text-base font-mono font-medium tracking-wide text-white group-hover:bg-transparent transition-colors">
+          <div className="flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-base font-mono font-medium tracking-wide text-emerald-700 group-hover:bg-transparent group-hover:text-white transition-colors">
             <span>Get In Touch</span>
           </div>
         </a>
