@@ -10,7 +10,7 @@ const STRENGTHS = [
 
 export default function StrengthsSection() {
   return (
-    <section id="strengths" className="mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0">
+    <section id="strengths" className="scroll-mt-24 mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0">
       <div>
         {/* Graph/Chart Icon SVG */}
         <svg

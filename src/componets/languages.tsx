@@ -64,7 +64,7 @@ export default function LanguagesSection() {
   return (
     <section
       id="languages"
-      className="mx-auto mt-8 max-w-5xl px-6 py-4 md:mt-12 lg:px-0 relative"
+      className="scroll-mt-24 mx-auto mt-8 max-w-5xl px-6 py-4 md:mt-12 lg:px-0 relative"
     >
       {/* Title block */}
       <div className="relative z-10 mb-12">

@@ -130,7 +130,7 @@ export default function AIDevelopmentSection() {
   const activeTool = TOOLS.find((t) => t.id === activeTab) || TOOLS[0];
 
   return (
-    <section id="ai-assisted" className="mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0">
+    <section id="ai-assisted" className="scroll-mt-24 mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0">
       <div className="relative mb-12">
         {/* Sparkles Icon SVG */}
         <svg

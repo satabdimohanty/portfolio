@@ -1,5 +1,3 @@
-"use client";
-
 import Navbar from "../src/componets/navbar";
 import HeroSection from "../src/componets/hero";
 import AboutSection from "../src/componets/about-me";
@@ -14,9 +12,59 @@ import ContactSection from "../src/componets/contact";
 import ScrollReveal from "../src/componets/scroll";
 import MagicalScrollEffects from "../src/componets/magical-scroll-effects";
 
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Satabdi Mohanty",
+  url: "https://satabdi-dev.netlify.app",
+  jobTitle: "Software Engineer",
+  worksFor: {
+    "@type": "Organization",
+    name: "Softree Technology Pvt. Ltd.",
+  },
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Biju Patnaik University of Technology (BPUT)",
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Utkal University",
+    },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bhubaneswar",
+    addressRegion: "Odisha",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    "https://github.com/satabdimohanty",
+    "https://www.linkedin.com/in/satabdi-mohanty-561649218/",
+  ],
+  knowsAbout: [
+    "React.js",
+    "Next.js",
+    "TypeScript",
+    "JavaScript",
+    "Node.js",
+    "Tailwind CSS",
+    "Redux Toolkit",
+    "Sanity CMS",
+    "SharePoint Online",
+    "SPFx",
+    "PnP JS",
+    "SPHttpClient",
+  ],
+};
+
 export default function Home() {
   return (
     <main className="relative min-h-screen bg-[#f4f6f9] text-slate-700">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+      />
       <MagicalScrollEffects />
 
       {/* Navbar stays outside ScrollReveal — it must be visible immediately,
@@ -50,9 +98,7 @@ export default function Home() {
         <ProjectsSection />
       </ScrollReveal>
 
-      <ScrollReveal direction="up">
-        <ExperienceSection />
-      </ScrollReveal>
+      <ExperienceSection />
 
       <ScrollReveal direction="up">
         <AchievementsSection />

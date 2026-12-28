@@ -152,20 +152,20 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0"
+      className="scroll-mt-24 mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0"
     >
-      <div className="py-4 sm:py-6">
+      <div className="py-2 sm:py-4">
         {/* Header Title Row */}
-        <div className="flex items-baseline justify-between border-b border-slate-200 pb-5 mb-10">
+        <div className="flex items-baseline justify-between border-b border-slate-200 pb-3 mb-5">
           <div>
             <div className="font-sans text-xs tracking-[0.18em] text-slate-500 font-semibold uppercase">
               My Projects
             </div>
-            <h3 className="font-syne text-3xl font-extrabold uppercase leading-none tracking-tight md:text-4xl mt-2">
-              <span className="block text-slate-900">
+            <h3 className="font-syne text-2xl font-extrabold uppercase leading-none tracking-tight md:text-3xl mt-1.5">
+              <span className="inline-block text-slate-900 mr-2">
                 <MagicalGlowReveal>Things I've</MagicalGlowReveal>
               </span>
-              <span className="block text-outline-orange mt-1">
+              <span className="inline-block text-outline-orange">
                 <MagicalGlowReveal delay={150}>Built</MagicalGlowReveal>
               </span>
             </h3>
@@ -173,14 +173,14 @@ export default function ProjectsSection() {
         </div>
 
         {/* Project Tabs Grid (Full Width) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
           {PROJECTS.map((p, idx) => {
             const isActive = active === idx;
             return (
               <button
                 key={p.id}
                 onClick={() => setActive(idx)}
-                className="group relative flex-1 overflow-hidden rounded-lg border px-4 py-3 text-left transition-all hover:scale-[1.01] shadow-2xs cursor-pointer"
+                className="group relative flex-1 overflow-hidden rounded-lg border px-3.5 py-2.5 text-left transition-all hover:scale-[1.01] shadow-2xs cursor-pointer"
                 style={{
                   borderColor: isActive ? p.accent : "#e2e8f0",
                   background: isActive ? "#f8fafc" : "#ffffff",
@@ -188,7 +188,7 @@ export default function ProjectsSection() {
                 }}
               >
                 <div
-                  className="font-sans text-[11px] tracking-wide uppercase font-semibold"
+                  className="font-sans text-[10px] tracking-wide uppercase font-semibold"
                   style={{ color: isActive ? "#047857" : "#64748b" }}
                 >
                   Project {p.address}
@@ -211,37 +211,37 @@ export default function ProjectsSection() {
         </div>
 
         {/* 2-Column Split Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
           {/* Left Column: Project Details Card */}
           <div
             key={`left-${project.id}`}
-            className="rounded-2xl border border-slate-200 bg-white p-6 md:p-7 shadow-sm flex flex-col justify-between gap-6 animate-[fadeInUp_0.25s_ease_forwards]"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between gap-4 animate-[fadeInUp_0.25s_ease_forwards]"
           >
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <span className="font-sans text-xs uppercase tracking-widest text-emerald-700 font-semibold">
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-0.5">
+                <span className="font-sans text-[11px] uppercase tracking-widest text-emerald-700 font-semibold">
                   Project {project.address} · {project.category}
                 </span>
-                <h4 className="font-serif text-3xl font-semibold italic text-slate-900 md:text-4xl">
+                <h4 className="font-serif text-2xl font-semibold italic text-slate-900 md:text-3xl">
                   {project.title}
                 </h4>
               </div>
 
-              <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+              <p className="text-sm leading-relaxed text-slate-600">
                 {project.description}
               </p>
 
               {/* Highlights metrics readout grid */}
-              <div className="mt-1 grid grid-cols-3 gap-3 w-full">
+              <div className="grid grid-cols-3 gap-2.5 w-full">
                 {project.metrics.map((m, i) => (
                   <div
                     key={i}
-                    className="rounded-lg border border-slate-200 bg-slate-100/80 p-3 flex flex-col justify-between transition-all duration-300 hover:border-slate-300"
+                    className="rounded-lg border border-slate-200 bg-slate-100/80 p-2.5 flex flex-col justify-between transition-all duration-300 hover:border-slate-300"
                   >
-                    <span className="text-[11px] uppercase tracking-wider text-slate-500 font-sans truncate">
+                    <span className="text-[10px] uppercase tracking-wider text-slate-500 font-sans truncate">
                       {m.label}
                     </span>
-                    <span className="font-mono text-xs sm:text-sm font-bold mt-2 text-emerald-700">
+                    <span className="font-mono text-xs font-bold mt-1.5 text-emerald-700">
                       {m.value}
                     </span>
                   </div>
@@ -249,22 +249,22 @@ export default function ProjectsSection() {
               </div>
             </div>
 
-            {/* Tech Stack & Outcome moved here to balance both columns */}
-            <div className="border-t border-slate-200 pt-4 flex flex-col gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+            {/* Tech Stack & Outcome */}
+            <div className="border-t border-slate-200 pt-3 flex flex-col gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
                 Tech Stack
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-slate-200 bg-slate-100/80 px-2.5 py-1 font-mono text-[11px] text-slate-700 font-medium"
+                    className="rounded-md border border-slate-200 bg-slate-100/80 px-2 py-0.5 font-mono text-[11px] text-slate-700 font-medium"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
+              <p className="text-xs sm:text-sm text-slate-600 leading-snug pt-0.5">
                 <strong className="text-slate-900 font-semibold">Outcome:</strong> {project.outcome}
               </p>
             </div>
@@ -273,10 +273,10 @@ export default function ProjectsSection() {
           {/* Right Column: Clear White Overview Card */}
           <div
             key={`right-${project.id}`}
-            className="rounded-2xl border border-slate-200 bg-white p-6 md:p-7 shadow-sm flex flex-col gap-4 animate-[fadeInUp_0.25s_ease_forwards]"
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-3 animate-[fadeInUp_0.25s_ease_forwards]"
           >
             {/* Card Header */}
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3.5">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
               <span className="font-mono text-xs uppercase tracking-wider text-slate-500 font-semibold">
                 Key Features Built
               </span>
@@ -286,20 +286,20 @@ export default function ProjectsSection() {
             </div>
 
             {/* Plain-English Highlights */}
-            <div className="flex flex-col flex-1 justify-between gap-3">
+            <div className="flex flex-col flex-1 justify-between gap-2.5">
               {project.highlights.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-slate-200 bg-slate-100/75 p-4 flex items-start gap-3 flex-1"
+                  className="rounded-xl border border-slate-200 bg-slate-100/75 p-3 flex items-start gap-2.5 flex-1"
                 >
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold">
                     ✓
                   </span>
                   <div>
-                    <div className="text-sm sm:text-base font-semibold text-slate-900">
+                    <div className="text-sm font-semibold text-slate-900">
                       {item.title}
                     </div>
-                    <div className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                    <div className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-snug">
                       {item.detail}
                     </div>
                   </div>
@@ -307,6 +307,42 @@ export default function ProjectsSection() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Bottom Switcher Bar (prevents having to scroll back up to switch projects) */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 shadow-2xs">
+          <button
+            onClick={() => setActive((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100/80 px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:border-emerald-500/50 hover:text-emerald-700 transition-colors cursor-pointer"
+          >
+            <span>←</span>
+            <span>Prev</span>
+          </button>
+
+          <div className="flex items-center gap-1.5">
+            {PROJECTS.map((p, idx) => (
+              <button
+                key={p.id}
+                onClick={() => setActive(idx)}
+                aria-label={`Switch to ${p.title}`}
+                className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-all cursor-pointer ${
+                  active === idx
+                    ? "bg-emerald-600 text-white"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+              >
+                {p.address}
+              </button>
+            ))}
+          </div>
+
+          <button
+            onClick={() => setActive((prev) => (prev + 1) % PROJECTS.length)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100/80 px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:border-emerald-500/50 hover:text-emerald-700 transition-colors cursor-pointer"
+          >
+            <span>Next</span>
+            <span>→</span>
+          </button>
         </div>
       </div>
     </section>

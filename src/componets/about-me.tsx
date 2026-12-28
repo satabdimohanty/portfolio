@@ -1,3 +1,5 @@
+"use client";
+
 // about-me.tsx
 
 const SKILL_CATEGORIES = ["Languages", "Frameworks", "SharePoint_CMS", "Tools"];
@@ -473,7 +475,7 @@ export default function AboutSection() {
       </section>
 
       {/* Skills Layout Section */}
-      <section id="skills" className="mx-auto mt-10 max-w-5xl px-6 lg:px-0 relative z-10 md:mt-12">
+      <section id="skills" className="scroll-mt-24 mx-auto mt-10 max-w-5xl px-6 lg:px-0 relative z-10 md:mt-12">
         <div className="border-t border-slate-200 pt-8">
           {/* Circles icon */}
           <svg

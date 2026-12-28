@@ -3,6 +3,10 @@ import "./globals.css";
 import SmoothScrollProvider from "../src/componets/smooth-scroll"
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://satabdi-dev.netlify.app"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Satabdi Mohanty | Software Engineer (React, Next.js, TypeScript & SharePoint SPFx)",
   description:
     "Portfolio of Satabdi Mohanty — Software Engineer specializing in Frontend & Full-Stack Web Development with React.js, Next.js, TypeScript, Node.js, Sanity CMS, and SharePoint Online (SPFx, PnP JS, SPHttpClient).",
@@ -25,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://portfolio-satabdi-dev.vercel.app", // Updated to Vercel URL
+    url: "https://satabdi-dev.netlify.app",
     title: "Satabdi Mohanty | Software Engineer (React, Next.js, TypeScript & SharePoint SPFx)",
     description:
       "Software Engineer specializing in React.js, Next.js, TypeScript, Node.js, Sanity CMS, and SharePoint Online (SPFx) web applications.",

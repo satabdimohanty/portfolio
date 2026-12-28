@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://portfolio-satabdi-dev.vercel.app/sitemap.xml",
+    sitemap: "https://satabdi-dev.netlify.app/sitemap.xml",
   };
 }
