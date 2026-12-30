@@ -130,7 +130,7 @@ function getTechStyle(tech: string) {
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="scroll-mt-24 mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0">
+    <section id="experience" className="scroll-mt-28 mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0">
       {/* Header title */}
       <div className="flex items-baseline justify-between border-b border-slate-200 pb-3 mb-6">
         <div>
@@ -149,20 +149,20 @@ export default function ExperienceSection() {
       </div>
 
       {/* Scroll-Driven Sticky Card Stack (scroll up & down to stack/unstack) */}
-      <div className="relative flex flex-col gap-6 pb-4">
+      <div className="relative flex flex-col gap-12 md:gap-14 pb-4">
         {EXPERIENCE_CARDS.map((card, idx) => {
-          const topOffsets = ["top-24", "top-28", "top-32"];
+          const topOffsets = ["top-22", "top-26", "top-30"];
           const zIndexes = ["z-10", "z-20", "z-30"];
 
           return (
             <div
               key={card.id}
-              className={`sticky ${topOffsets[idx] || "top-24"} ${zIndexes[idx] || "z-10"} rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-md transition-shadow duration-300`}
+              className={`sticky ${topOffsets[idx] || "top-22"} ${zIndexes[idx] || "z-10"} rounded-2xl border border-slate-200 bg-white p-4 md:p-5 shadow-md transition-shadow duration-300`}
             >
               {/* Card Header */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-3 mb-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-200 pb-2.5 mb-3">
                 <div>
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex items-center gap-2 mb-0.5">
                     <span className="text-[11px] font-mono text-emerald-700 font-semibold tracking-wider uppercase">
                       {card.status === "current" ? "active role" : "past role"}
                     </span>
@@ -171,31 +171,31 @@ export default function ExperienceSection() {
                       {card.num} / 0{EXPERIENCE_CARDS.length}
                     </span>
                   </div>
-                  <h4 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+                  <h4 className="text-lg md:text-xl font-bold text-slate-900 tracking-tight">
                     {card.role}
                   </h4>
-                  <p className="text-sm md:text-base text-slate-600 font-serif italic">
+                  <p className="text-sm text-slate-600 font-serif italic">
                     {card.company}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap md:flex-col md:items-end font-mono text-xs text-slate-600 gap-1.5">
-                  <span className="px-3 py-1 rounded-full border border-slate-200 bg-slate-100/80 text-slate-700 whitespace-nowrap">
+                <div className="flex flex-wrap md:flex-col md:items-end font-mono text-xs text-slate-600 gap-1">
+                  <span className="px-2.5 py-0.5 rounded-full border border-slate-200 bg-slate-100/80 text-slate-700 whitespace-nowrap">
                     📅 {card.date}
                   </span>
-                  <span className="text-xs text-slate-500 italic">
+                  <span className="text-[11px] text-slate-500 italic">
                     📍 {card.location}
                   </span>
                 </div>
               </div>
 
               {/* Project Body */}
-              <div className="bg-slate-100/75 border border-slate-200 rounded-xl p-4 md:p-5">
-                <h5 className="text-base md:text-lg font-semibold text-slate-900 mb-2.5">
+              <div className="bg-slate-100/75 border border-slate-200 rounded-xl p-3.5 md:p-4">
+                <h5 className="text-sm md:text-base font-semibold text-slate-900 mb-2">
                   {card.project}
                 </h5>
 
-                <div className="flex flex-wrap gap-1.5 mb-3">
+                <div className="flex flex-wrap gap-1.5 mb-2.5">
                   {card.stack.map((tech) => (
                     <span
                       key={tech}
@@ -206,13 +206,13 @@ export default function ExperienceSection() {
                   ))}
                 </div>
 
-                <div className="flex flex-col gap-1.5 border-l border-slate-300 pl-3.5">
+                <div className="flex flex-col gap-1 border-l border-slate-300 pl-3">
                   {card.bullets.map((bullet, bIdx) => (
                     <p
                       key={bIdx}
-                      className="text-xs sm:text-sm text-slate-600 leading-relaxed flex items-start gap-2"
+                      className="text-xs sm:text-[13px] text-slate-600 leading-snug flex items-start gap-2"
                     >
-                      <span className="text-emerald-600 font-mono select-none mt-0.5">+</span>
+                      <span className="text-emerald-600 font-mono select-none">+</span>
                       <span>{bullet}</span>
                     </p>
                   ))}

@@ -35,13 +35,14 @@ const SECTIONS = [
   { id: "hero", label: "Hero" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "strengths", label: "Strengths" },
-  { id: "workflow", label: "Process" },
-  { id: "ai-assisted", label: "AI Dev" },
-  { id: "languages", label: "Languages" },
-  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "workflow", label: "Process" },
+  { id: "ai-assisted", label: "AI Tools" },
   { id: "achievements", label: "Education" },
+  { id: "strengths", label: "Strengths" },
+  { id: "languages", label: "Languages" },
+  { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -174,13 +175,14 @@ export default function MagicalScrollEffects() {
       scroll.lastY = currentY;
       scroll.lastTime = now;
 
-      // Highlight active section on scroll
-      let currentSection = "hero";
+      // Highlight active section on scroll (last section whose top passed 42% of viewport)
+      let currentSection = SECTIONS[0].id;
+      const triggerY = window.innerHeight * 0.42;
       for (const section of SECTIONS) {
         const el = document.getElementById(section.id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= window.innerHeight * 0.4 && rect.bottom >= window.innerHeight * 0.4) {
+          if (rect.top <= triggerY) {
             currentSection = section.id;
           }
         }
@@ -390,12 +392,12 @@ export default function MagicalScrollEffects() {
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full opacity-70" />
 
       {/* ── RIGHT-SIDE SCROLL PROGRESS INDICATOR (MAGICAL WAND) ── */}
-      <div className="pointer-events-auto fixed right-4 top-[50%] z-50 flex -translate-y-[50%] flex-col items-center gap-1.5 md:right-7 max-sm:hidden">
-        {/* Wand Top Tip */}
-        <div className="h-1.5 w-1.5 rotate-45 border border-emerald-500 bg-white opacity-70" />
-
+      <div className="pointer-events-auto fixed right-4 top-[50%] z-50 flex -translate-y-[50%] flex-col items-end md:right-6 max-sm:hidden">
         {/* Vertical track line */}
-        <div className="relative h-[65vh] w-[1px] bg-slate-300/70">
+        <div className="relative h-[70vh] w-[1px] bg-slate-300/80">
+          {/* Wand Top Tip */}
+          <div className="absolute -top-3 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 border border-emerald-500 bg-white opacity-70" />
+
           {/* Active Progress fill line */}
           <div
             ref={progressFillRef}
@@ -413,38 +415,45 @@ export default function MagicalScrollEffects() {
             }}
           />
 
-          {/* Hover points for each section */}
+          {/* Section markers & labels */}
           {SECTIONS.map((section, idx) => {
             const fraction = idx / (SECTIONS.length - 1);
             const isActive = activeSection === section.id;
             return (
               <button
                 key={section.id}
+                type="button"
                 onClick={() => handleScrollTo(section.id)}
-                className="group absolute left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center p-1"
+                aria-label={`Jump to ${section.label}`}
+                className="group absolute right-[-3.5px] -translate-y-1/2 flex items-center gap-2 py-1 pl-2 cursor-pointer"
                 style={{ top: `${fraction * 100}%` }}
               >
+                {/* Section Label: always visible on xl desktops, hover-reveal on md/lg */}
+                <span
+                  className={`whitespace-nowrap rounded-md font-mono text-[10px] tracking-wide transition-all duration-200 ${
+                    isActive
+                      ? "bg-white border border-emerald-500/40 px-2 py-0.5 font-semibold text-emerald-700 shadow-2xs opacity-100 scale-100"
+                      : "px-1.5 py-0.5 text-slate-500 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 group-hover:bg-white/95 group-hover:border group-hover:border-slate-200 group-hover:text-slate-900 group-hover:shadow-2xs xl:opacity-85 xl:scale-100"
+                  }`}
+                >
+                  {section.label}
+                </span>
+
                 {/* Dot */}
                 <div
-                  className={`h-1.5 w-1.5 rounded-full border border-transparent transition-all duration-300 group-hover:scale-125 group-hover:border-emerald-500 group-hover:bg-emerald-500 ${
+                  className={`h-2 w-2 shrink-0 rounded-full border transition-all duration-200 group-hover:scale-125 group-hover:border-emerald-500 group-hover:bg-emerald-500 ${
                     isActive
-                      ? "scale-110 border-emerald-500 bg-emerald-500"
-                      : "bg-slate-400/60"
+                      ? "scale-125 border-emerald-500 bg-emerald-500"
+                      : "border-slate-300 bg-white"
                   }`}
                 />
-
-                {/* Section title hover badge (Slide in left) */}
-                <div className="absolute right-6 scale-90 opacity-0 bg-white/95 border border-slate-200 backdrop-blur-md px-2.5 py-1 rounded-md text-[10px] font-mono tracking-wider text-slate-700 pointer-events-none transition-all duration-200 group-hover:scale-100 group-hover:opacity-100 whitespace-nowrap shadow-[0_4px_16px_rgba(15,23,42,0.1)]">
-                  <span className="text-emerald-600 mr-1.5">✦</span>
-                  {section.label}
-                </div>
               </button>
             );
           })}
-        </div>
 
-        {/* Wand Bottom Tip */}
-        <div className="h-1.5 w-1.5 rotate-45 border border-violet-500 bg-white opacity-70" />
+          {/* Wand Bottom Tip */}
+          <div className="absolute -bottom-3 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 border border-violet-500 bg-white opacity-70" />
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MagicalGlowReveal from "./magical-glow-reveal";
 
 interface ProjectItem {
@@ -147,12 +147,47 @@ const PROJECTS: ProjectItem[] = [
 
 export default function ProjectsSection() {
   const [active, setActive] = useState(0);
-  const project = PROJECTS[active];
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || isPaused) return;
+
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % PROJECTS.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [isPaused, active]);
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    setIsPaused(true);
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    setIsPaused(false);
+    if (touchStartX.current === null) return;
+    const deltaX = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(deltaX) > 40) {
+      setActive((prev) =>
+        deltaX < 0
+          ? (prev + 1) % PROJECTS.length
+          : (prev - 1 + PROJECTS.length) % PROJECTS.length
+      );
+    }
+  };
 
   return (
     <section
       id="projects"
-      className="scroll-mt-24 mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      className="scroll-mt-28 mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0"
     >
       <div className="py-2 sm:py-4">
         {/* Header Title Row */}
@@ -201,7 +236,10 @@ export default function ProjectsSection() {
                 </div>
                 {isActive && (
                   <span
-                    className="absolute bottom-0 left-0 h-[2px] w-full"
+                    key={`project-progress-${active}-${isPaused ? "paused" : "live"}`}
+                    className={`absolute bottom-0 left-0 h-[2px] ${
+                      isPaused ? "w-full" : "animate-[projectSlideFill_5s_linear_forwards]"
+                    }`}
                     style={{ background: p.accent }}
                   />
                 )}
@@ -210,102 +248,112 @@ export default function ProjectsSection() {
           })}
         </div>
 
-        {/* 2-Column Split Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
-          {/* Left Column: Project Details Card */}
+        {/* Horizontal Slide Carousel Viewport */}
+        <div
+          className="overflow-hidden"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <div
-            key={`left-${project.id}`}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between gap-4 animate-[fadeInUp_0.25s_ease_forwards]"
+            className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
+            style={{ transform: `translateX(-${active * 100}%)` }}
           >
-            <div className="flex flex-col gap-3">
-              <div className="flex flex-col gap-0.5">
-                <span className="font-sans text-[11px] uppercase tracking-widest text-emerald-700 font-semibold">
-                  Project {project.address} · {project.category}
-                </span>
-                <h4 className="font-serif text-2xl font-semibold italic text-slate-900 md:text-3xl">
-                  {project.title}
-                </h4>
-              </div>
+            {PROJECTS.map((project) => (
+              <div
+                key={project.id}
+                className="w-full shrink-0 grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch"
+              >
+                {/* Left Column: Project Details Card */}
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between gap-4">
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-0.5">
+                      <span className="font-sans text-[11px] uppercase tracking-widest text-emerald-700 font-semibold">
+                        Project {project.address} · {project.category}
+                      </span>
+                      <h4 className="font-serif text-2xl font-semibold italic text-slate-900 md:text-3xl">
+                        {project.title}
+                      </h4>
+                    </div>
 
-              <p className="text-sm leading-relaxed text-slate-600">
-                {project.description}
-              </p>
+                    <p className="text-sm leading-relaxed text-slate-600">
+                      {project.description}
+                    </p>
 
-              {/* Highlights metrics readout grid */}
-              <div className="grid grid-cols-3 gap-2.5 w-full">
-                {project.metrics.map((m, i) => (
-                  <div
-                    key={i}
-                    className="rounded-lg border border-slate-200 bg-slate-100/80 p-2.5 flex flex-col justify-between transition-all duration-300 hover:border-slate-300"
-                  >
-                    <span className="text-[10px] uppercase tracking-wider text-slate-500 font-sans truncate">
-                      {m.label}
-                    </span>
-                    <span className="font-mono text-xs font-bold mt-1.5 text-emerald-700">
-                      {m.value}
-                    </span>
+                    {/* Highlights metrics readout grid */}
+                    <div className="grid grid-cols-3 gap-2.5 w-full">
+                      {project.metrics.map((m, i) => (
+                        <div
+                          key={i}
+                          className="rounded-lg border border-slate-200 bg-slate-100/80 p-2.5 flex flex-col justify-between transition-all duration-300 hover:border-slate-300"
+                        >
+                          <span className="text-[10px] uppercase tracking-wider text-slate-500 font-sans truncate">
+                            {m.label}
+                          </span>
+                          <span className="font-mono text-xs font-bold mt-1.5 text-emerald-700">
+                            {m.value}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
 
-            {/* Tech Stack & Outcome */}
-            <div className="border-t border-slate-200 pt-3 flex flex-col gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
-                Tech Stack
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-slate-200 bg-slate-100/80 px-2 py-0.5 font-mono text-[11px] text-slate-700 font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-snug pt-0.5">
-                <strong className="text-slate-900 font-semibold">Outcome:</strong> {project.outcome}
-              </p>
-            </div>
-          </div>
-
-          {/* Right Column: Clear White Overview Card */}
-          <div
-            key={`right-${project.id}`}
-            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-3 animate-[fadeInUp_0.25s_ease_forwards]"
-          >
-            {/* Card Header */}
-            <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
-              <span className="font-mono text-xs uppercase tracking-wider text-slate-500 font-semibold">
-                Key Features Built
-              </span>
-              <span className="rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">
-                {project.category}
-              </span>
-            </div>
-
-            {/* Plain-English Highlights */}
-            <div className="flex flex-col flex-1 justify-between gap-2.5">
-              {project.highlights.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-slate-200 bg-slate-100/75 p-3 flex items-start gap-2.5 flex-1"
-                >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold">
-                    ✓
-                  </span>
-                  <div>
-                    <div className="text-sm font-semibold text-slate-900">
-                      {item.title}
+                  {/* Tech Stack & Outcome */}
+                  <div className="border-t border-slate-200 pt-3 flex flex-col gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+                      Tech Stack
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-slate-200 bg-slate-100/80 px-2 py-0.5 font-mono text-[11px] text-slate-700 font-medium"
+                        >
+                          {tech}
+                        </span>
+                      ))}
                     </div>
-                    <div className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-snug">
-                      {item.detail}
-                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-snug pt-0.5">
+                      <strong className="text-slate-900 font-semibold">Outcome:</strong> {project.outcome}
+                    </p>
                   </div>
                 </div>
-              ))}
-            </div>
+
+                {/* Right Column: Clear White Overview Card */}
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col gap-3">
+                  {/* Card Header */}
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                    <span className="font-mono text-xs uppercase tracking-wider text-slate-500 font-semibold">
+                      Key Features Built
+                    </span>
+                    <span className="rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  {/* Plain-English Highlights */}
+                  <div className="flex flex-col flex-1 justify-between gap-2.5">
+                    {project.highlights.map((item) => (
+                      <div
+                        key={item.title}
+                        className="rounded-xl border border-slate-200 bg-slate-100/75 p-3 flex items-start gap-2.5 flex-1"
+                      >
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold">
+                          ✓
+                        </span>
+                        <div>
+                          <div className="text-sm font-semibold text-slate-900">
+                            {item.title}
+                          </div>
+                          <div className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-snug">
+                            {item.detail}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -313,9 +361,25 @@ export default function ProjectsSection() {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 shadow-2xs">
           <button
             onClick={() => setActive((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100/80 px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:border-emerald-500/50 hover:text-emerald-700 transition-colors cursor-pointer"
+            className="group inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100/80 pl-1.5 pr-3.5 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:border-emerald-500/50 hover:bg-emerald-50/50 hover:text-emerald-700 transition-all cursor-pointer"
           >
-            <span>←</span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 group-hover:border-emerald-300 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:-translate-x-0.5"
+              >
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+            </span>
             <span>Prev</span>
           </button>
 
@@ -338,13 +402,36 @@ export default function ProjectsSection() {
 
           <button
             onClick={() => setActive((prev) => (prev + 1) % PROJECTS.length)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100/80 px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:border-emerald-500/50 hover:text-emerald-700 transition-colors cursor-pointer"
+            className="group inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100/80 pl-3.5 pr-1.5 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:border-emerald-500/50 hover:bg-emerald-50/50 hover:text-emerald-700 transition-all cursor-pointer"
           >
             <span>Next</span>
-            <span>→</span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 group-hover:border-emerald-300 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
           </button>
         </div>
       </div>
+
+      <style>{`
+        @keyframes projectSlideFill {
+          from { width: 0%; }
+          to { width: 100%; }
+        }
+      `}</style>
     </section>
   );
 }

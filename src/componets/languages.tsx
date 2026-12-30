@@ -64,10 +64,10 @@ export default function LanguagesSection() {
   return (
     <section
       id="languages"
-      className="scroll-mt-24 mx-auto mt-8 max-w-5xl px-6 py-4 md:mt-12 lg:px-0 relative"
+      className="scroll-mt-28 mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0 relative"
     >
       {/* Title block */}
-      <div className="relative z-10 mb-12">
+      <div className="relative z-10 mb-6">
         <div className="flex items-center gap-3">
           <span className="h-1.5 w-1.5 rounded-full bg-teal-600 shrink-0" />
           <span className="font-sans text-[11px] tracking-[0.18em] text-slate-500 font-semibold uppercase">
@@ -81,7 +81,7 @@ export default function LanguagesSection() {
       </div>
 
       {/* Content Grid */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-12 lg:gap-16 items-start">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-6 lg:gap-8 items-start">
         {/* Left: Signal list */}
         <div className="flex flex-col gap-4">
           <p className="text-slate-600 text-base leading-relaxed mb-2 max-w-xl">

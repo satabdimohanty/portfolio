@@ -8,6 +8,8 @@ import LanguagesSection from "../src/componets/languages";
 import ProjectsSection from "../src/componets/projects";
 import ExperienceSection from "../src/componets/experience";
 import AchievementsSection from "../src/componets/achievements";
+import FaqSection from "../src/componets/faq";
+import { FAQ_ITEMS } from "../src/componets/faq-data";
 import ContactSection from "../src/componets/contact";
 import ScrollReveal from "../src/componets/scroll";
 import MagicalScrollEffects from "../src/componets/magical-scroll-effects";
@@ -58,12 +60,29 @@ const PERSON_JSON_LD = {
   ],
 };
 
+const FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+
 export default function Home() {
   return (
     <main className="relative min-h-screen bg-[#f4f6f9] text-slate-700">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
       />
       <MagicalScrollEffects />
 
@@ -82,8 +101,10 @@ export default function Home() {
         <AboutSection />
       </ScrollReveal>
 
+      <ExperienceSection />
+
       <ScrollReveal direction="up">
-        <StrengthsSection />
+        <ProjectsSection />
       </ScrollReveal>
 
       <ScrollReveal direction="up">
@@ -95,17 +116,19 @@ export default function Home() {
       </ScrollReveal>
 
       <ScrollReveal direction="up">
-        <ProjectsSection />
-      </ScrollReveal>
-
-      <ExperienceSection />
-
-      <ScrollReveal direction="up">
         <AchievementsSection />
       </ScrollReveal>
+
+      <ScrollReveal direction="up">
+        <StrengthsSection />
+      </ScrollReveal>
+
       <ScrollReveal direction="up">
         <LanguagesSection />
       </ScrollReveal>
+
+      <FaqSection />
+
       <ScrollReveal direction="up">
         <ContactSection />
       </ScrollReveal>

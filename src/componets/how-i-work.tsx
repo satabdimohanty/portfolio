@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const WORK_STEPS = [
   {
@@ -152,34 +152,34 @@ function StepVisualizer({ activeIdx }: { activeIdx: number }) {
   return (
     <div
       key={activeIdx}
-      className="flex flex-col justify-between w-full h-full gap-6 animate-[fadeInUp_0.3s_ease_forwards]"
+      className="flex flex-col w-full h-full gap-3.5 animate-[fadeInUp_0.3s_ease_forwards]"
     >
       {/* Top header */}
-      <div className="border-b border-slate-200 pb-4">
+      <div className="border-b border-slate-200 pb-3">
         <span className="font-mono text-xs uppercase tracking-wider text-emerald-700 font-semibold block">
           {detail.eyebrow}
         </span>
-        <h4 className="font-sans text-lg sm:text-xl font-bold text-slate-900 mt-1">
+        <h4 className="font-sans text-lg font-bold text-slate-900 mt-1">
           {detail.heading}
         </h4>
-        <p className="text-sm text-slate-600 leading-relaxed mt-2">
+        <p className="text-sm text-slate-600 leading-snug mt-1">
           {detail.summary}
         </p>
       </div>
 
       {/* Plain-English breakdown */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col flex-1 justify-between gap-2.5">
         {detail.items.map((item) => (
           <div
             key={item.title}
-            className="rounded-xl border border-slate-200 bg-slate-100/80 p-3.5 flex items-start gap-3"
+            className="rounded-xl border border-slate-200 bg-slate-100/80 p-3 flex items-start gap-2.5 flex-1"
           >
             <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold">
               ✓
             </span>
             <div>
               <div className="text-sm font-semibold text-slate-900">{item.title}</div>
-              <div className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+              <div className="text-xs sm:text-[13px] text-slate-600 mt-0.5 leading-snug">
                 {item.detail}
               </div>
             </div>
@@ -189,14 +189,14 @@ function StepVisualizer({ activeIdx }: { activeIdx: number }) {
 
       {/* Clear outcome summary */}
       <div>
-        <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 block mb-2">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 block mb-1.5">
           Key Outcomes
         </span>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           {detail.outcomes.map((outcome) => (
             <div
               key={outcome}
-              className="rounded-lg border border-slate-200 bg-slate-100/80 px-3 py-2 text-center text-xs font-semibold text-slate-800"
+              className="rounded-lg border border-slate-200 bg-slate-100/80 px-2.5 py-2 text-center text-xs font-semibold text-slate-800"
             >
               {outcome}
             </div>
@@ -209,9 +209,26 @@ function StepVisualizer({ activeIdx }: { activeIdx: number }) {
 
 export default function HowIWorkSection() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || isPaused) return;
+
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % WORK_STEPS.length);
+    }, 4500);
+
+    return () => clearInterval(timer);
+  }, [isPaused, activeIdx]);
 
   return (
-    <section id="workflow" className="relative mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0 scroll-mt-28">
+    <section
+      id="workflow"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative mx-auto mt-8 max-w-5xl px-6 md:mt-12 lg:px-0 scroll-mt-28"
+    >
       {/* Subtle Background Grid Overlay */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
         <div 
@@ -252,24 +269,31 @@ export default function HowIWorkSection() {
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 lg:grid-cols-[11fr_9fr] gap-8 items-stretch">
+      <div className="mt-5 grid grid-cols-1 lg:grid-cols-[11fr_9fr] gap-4 items-stretch">
         {/* Left Column: Vertical Steppers Wrapper Panel */}
-        <div className="rounded-2xl border border-slate-200 bg-white/90 backdrop-blur-md p-5 md:p-6 shadow-md flex flex-col gap-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm flex flex-col gap-2.5">
           {WORK_STEPS.map((step, idx) => {
             const isActive = activeIdx === idx;
             return (
               <button
                 key={step.num}
                 onClick={() => setActiveIdx(idx)}
-                className={`group relative flex items-start gap-4 rounded-xl p-4 text-left transition-all duration-300 cursor-pointer border ${
+                className={`group relative overflow-hidden flex flex-1 items-start gap-3 rounded-xl p-3 text-left transition-all duration-300 cursor-pointer border ${
                   isActive
-                    ? "bg-slate-50 border-emerald-500/50 shadow-xs"
-                    : "bg-transparent border-transparent hover:bg-slate-50 hover:border-slate-200"
+                    ? "bg-white border-emerald-500/60 shadow-xs"
+                    : "bg-slate-100/60 border-slate-200/80 hover:bg-slate-50 hover:border-slate-300"
                 }`}
               >
                 {/* Active side highlighter bar */}
                 {isActive && (
                   <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-3/5 bg-emerald-500 rounded-r" />
+                )}
+                {/* Auto-jump progress indicator along bottom of active step */}
+                {isActive && !isPaused && (
+                  <span
+                    key={`progress-${activeIdx}`}
+                    className="absolute bottom-0 left-0 h-[2px] bg-emerald-500 animate-[workflowFill_4.5s_linear_forwards]"
+                  />
                 )}
 
                 <div className={`p-2 rounded-lg border transition-all duration-300 shrink-0 ${
@@ -287,12 +311,12 @@ export default function HowIWorkSection() {
                       {step.badge}
                     </span>
                   </div>
-                  <h4 className={`font-sans font-bold text-base mt-2 transition-colors ${
+                  <h4 className={`font-sans font-bold text-sm sm:text-base mt-1.5 transition-colors ${
                     isActive ? "text-slate-900" : "text-slate-700 group-hover:text-slate-900"
                   }`}>
                     {step.title}
                   </h4>
-                  <p className={`text-sm mt-1.5 leading-relaxed transition-colors ${
+                  <p className={`text-xs sm:text-[13px] mt-1 leading-snug transition-colors ${
                     isActive ? "text-slate-600" : "text-slate-500"
                   }`}>
                     {step.desc}
@@ -304,10 +328,17 @@ export default function HowIWorkSection() {
         </div>
 
         {/* Right Column: Visual Showcase Panel */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-md flex flex-col justify-between h-full min-h-[340px] relative">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between h-full relative">
           <StepVisualizer activeIdx={activeIdx} />
         </div>
       </div>
+
+      <style>{`
+        @keyframes workflowFill {
+          from { width: 0%; }
+          to { width: 100%; }
+        }
+      `}</style>
     </section>
   );
 }

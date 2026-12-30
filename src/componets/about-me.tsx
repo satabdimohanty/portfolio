@@ -290,7 +290,7 @@ function getTechLogo(name: string, color: string) {
 
 export default function AboutSection() {
   return (
-    <div className="bg-transparent text-slate-700 relative overflow-hidden py-6 sm:py-8">
+    <div className="bg-transparent text-slate-700 relative overflow-hidden pt-4 pb-0">
       {/* Biography Section */}
       <section id="about" className="mx-auto max-w-5xl px-6 lg:px-0 relative z-10">
         <div 
@@ -475,8 +475,8 @@ export default function AboutSection() {
       </section>
 
       {/* Skills Layout Section */}
-      <section id="skills" className="scroll-mt-24 mx-auto mt-10 max-w-5xl px-6 lg:px-0 relative z-10 md:mt-12">
-        <div className="border-t border-slate-200 pt-8">
+      <section id="skills" className="scroll-mt-28 mx-auto mt-8 max-w-5xl px-6 lg:px-0 relative z-10 md:mt-10">
+        <div className="border-t border-slate-200 pt-6">
           {/* Circles icon */}
           <svg
             width="75"
@@ -495,7 +495,7 @@ export default function AboutSection() {
           </h3>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr]">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_2fr]">
           <div className="text-xl text-slate-900">
             <div className="font-sans font-semibold">Practical web engineering</div>
             <div className="font-serif font-normal italic text-slate-500 text-2xl mt-1.5">Build, Test, Ship</div>
@@ -506,7 +506,7 @@ export default function AboutSection() {
         </div>
 
         {/* Capabilities Grid (Non-Tabbed) */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
           {SKILL_CATEGORIES.map((category, idx) => {
             const techList = TECH_STACK[category as keyof typeof TECH_STACK];
             const description = CATEGORY_DESCRIPTIONS[category as keyof typeof CATEGORY_DESCRIPTIONS];

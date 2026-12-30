@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 
 const TYPED_TITLES = [
-  "Frontend & Full-Stack Web Dev",
+  "SharePoint (SPFx) & Full-Stack Dev",
   "React.js & Next.js Specialist",
   "TypeScript & Node.js Engineer",
-  "SharePoint Online & SPFx Dev",
+  "PnP JS, SPHttpClient & REST APIs",
   "Performance & SEO Optimizer",
 ];
 
@@ -80,7 +80,7 @@ export default function HeroSection() {
             {/* Specialization headline with real tech icons */}
             <div className="mb-6">
               <div className="font-mono text-xs sm:text-sm font-semibold text-emerald-700 mb-2.5">
-                Frontend &amp; Full-Stack Web Development
+                SharePoint Online (SPFx) · Frontend &amp; Full-Stack Web Development
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {/* React.js */}

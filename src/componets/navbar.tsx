@@ -4,12 +4,13 @@ import { useState, useEffect } from "react";
 
 const NAV_LINKS = [
   { label: "Skills", href: "#skills" },
-  { label: "Strengths", href: "#strengths" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
   { label: "Process", href: "#workflow" },
   { label: "AI Tools", href: "#ai-assisted" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#achievements" }
+  { label: "Education", href: "#achievements" },
+  { label: "Strengths", href: "#strengths" },
+  { label: "FAQ", href: "#faq" }
 ];
 
 export default function Navbar() {
@@ -27,18 +28,18 @@ export default function Navbar() {
         setScrollProgress((window.scrollY / totalHeight) * 100);
       }
 
-      const sections = ["skills", "strengths", "workflow", "ai-assisted", "projects", "experience", "achievements"];
-      const scrollPosition = window.scrollY + window.innerHeight / 3;
+      const sections = ["skills", "experience", "projects", "workflow", "ai-assisted", "achievements", "strengths", "faq"];
+      const triggerY = window.innerHeight * 0.35;
 
       let currentActive = "";
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            currentActive = section;
-            break;
+      if (window.scrollY > 120) {
+        for (const section of sections) {
+          const el = document.getElementById(section);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= triggerY) {
+              currentActive = section;
+            }
           }
         }
       }
@@ -75,7 +76,7 @@ export default function Navbar() {
                 <a
                   key={link.label}
                   href={link.href}
-                  className={`cursor-pointer rounded-full px-3 py-1.5 text-xs lg:text-sm font-mono font-bold tracking-wide transition-all duration-300 ${
+                  className={`cursor-pointer rounded-full px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm font-mono font-bold tracking-wide transition-all duration-300 ${
                     isActive
                       ? "text-emerald-800 bg-white border border-slate-200 shadow-xs"
                       : "text-slate-600 hover:text-slate-900 hover:bg-white/80 border border-transparent"
